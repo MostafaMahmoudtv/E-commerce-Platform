@@ -12,8 +12,22 @@ var currentPage = 1;
 var currentType = "beef"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-let storedUser = JSON.parse(localStorage.getItem("admin"));
-let isAdmin = storedUser.isAdmin === true;
+let storedUser = JSON.parse(localStorage.getItem("currentUser"));
+let isAdmin = storedUser?.isAdmin === true;
+
+// let storedUser = JSON.parse(localStorage.getItem("currentUser"));
+
+// if (storedUser) {
+//   let isAdmin = storedUser.isAdmin === true;
+
+//   if (isAdmin) {
+//     console.log("Admin is logged in");
+//     // Do admin-only tasks here
+//   } else {
+//     console.log("Normal user is logged in");
+//     // Do user-only tasks here
+//   }
+// }
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
