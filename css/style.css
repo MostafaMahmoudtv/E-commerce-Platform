@@ -843,7 +843,11 @@ color: #10ab7a;
       background: linear-gradient(to right, #cae0f3, #b3f5f8);
       /* background-color: #28a745; */
     }
-
+ /* Registeration */
+ .form-container{
+  background: linear-gradient(135deg, #f5f5f5, #f9d56e);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+ }
     .form-container h2{
         text-align: center;
 
@@ -856,17 +860,35 @@ color: #10ab7a;
       box-sizing: border-box;
     }
 
-    button {
+    .form-container button ,
+    .popup button{
       width: 50%;
       padding: 10px;
       display: block;
-      background-color: #28a745;
+      /* background-color: #28a745; */
+      background: linear-gradient(135deg, #1f1f1f, var(--color-primary));
       color: white;
+      font-size: larger;
       border: none;
       border-radius: 5px;
       cursor: pointer;
       margin: 10px auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
       
+    }
+
+    .form-container button:hover ,
+    .popup button:hover{
+      /* width: 51%;
+      height: 3em; */
+      background: linear-gradient(
+    45deg,
+    var(--color-primary-hover),
+    var(--color-primary));
+    text-decoration: underline;
+    
+      /* background: linear-gradient(135deg, #969595, var(--color-primary)); */
+
     }
 
     .login-link {
@@ -887,7 +909,7 @@ color: #10ab7a;
       top: 20%;
       left: 50%;
       transform: translate(-50%, -20%);
-      background-color: #fff;
+      background: linear-gradient(135deg, #f5f5f5, #f9d56e);
       border: 1px solid #ccc;
       padding: 20px;
       width: 300px;
@@ -901,9 +923,9 @@ color: #10ab7a;
       margin-top: 10px;
     }
 
-    .popup button {
+    /* .popup button {
       margin-top: 10px;
-    }
+    } */
 
     .overlay {
       display: none;
