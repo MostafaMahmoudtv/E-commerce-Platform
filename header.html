@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
     <title>Header</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
     <header class="header">
       <nav class="header__navbar">
-        <h1 class="header__logo">ShopSmart</h1>
+        <h1 class="header__logo"><a href="./home.html">MealHub </a></h1>
+        <ul class="header__nav-list"></ul>
 
-        <ul class="header__nav-list">
-          <li class="header__nav-item"><a href="#">Home</a></li>
-          <li class="header__nav-item"><a href="#">Products</a></li>
-          <li class="header__nav-item"><a href="#">About</a></li>
-          <li class="header__nav-item"><a href="#">Contact</a></li>
-        </ul>
 
         <input
           type="text"
+          id="searchInput"
           class="header__search-input"
           placeholder="Search..."
         />
