@@ -104,7 +104,7 @@ function checkUser(event) {
     window.location.href = "../index.html";
   }
 }
-
+}
 // Login popup functions (unchanged)
 function showLogin() {
   document.getElementById("loginPopup").style.display = "block";

@@ -22,12 +22,18 @@
         <div class="form-container">
           <h2>Register</h2>
           <form onsubmit="storeUserInfo(event)">
-            <input
+            <div class="container-row">
+              <label>User Name</label>
+              <input
               type="text"
               name="Username"
               placeholder="Full Name"
+              pattern="^[A-Za-z]+(\-)?(\_)?[A-Za-z0-9]"
               required
-            />
+              />
+            </div>
+            <div class="container-row">
+              <label>E-mail</label>
             <input
               type="email"
               name="email"
@@ -35,29 +41,44 @@
               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
               required
             />
+            </div>
+            <div class="container-row">
+              <label>Mobile</label>
             <input
               type="tel"
               name="telphone"
-              placeholder="phone Number"       pattern="^\+?[0-9]{10,15}$"
+              placeholder="phone Number" 
+              pattern="^\+?[0-9]{10,15}$"
               required
             />
+            </div>
+            <div class="container-row">
+              <label>Password</label>
             <input
               type="password"
               name="pass"
               placeholder="Password"
               required
             />
+            </div>
+            <div class="container-row">
+              <label>Repeat Password</label>
             <input
               type="password"
               name="Re-pass"
               placeholder="Repeat Password"
               required
             />
+            </div>
+            <div class="container-row">
+              <label>Date Of Birth</label>
             <input
               type="date"
               name="date"
               placeholder="Date of Birth (YYYY-MM-DD)"
             />
+            </div>
+            
             <button type="submit">Register</button>
           </form>
           <div class="login-link">
@@ -70,16 +91,22 @@
         <div class="popup" id="loginPopup">
           <h3>Login</h3>
           <form onsubmit="checkUser(event)">
+            <div class="container-row">
+              <label>Email</label>
             <input
               type="text"
               id="CheckUserEmail"
               placeholder="Enter your Email"
             />
+            </div>
+            <div class="container-row">
+              <label>Password</label>
             <input
               type="password"
               id="CheckUserPass"
               placeholder="Enter yourPassword"
             />
+            </div>
             <button type="submit">Login</button>
           </form>
         </div>
