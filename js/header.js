@@ -15,7 +15,7 @@ import { updateCartCounter } from "./firebaseCart.js";
     },
     {
       href: "../customer/cart.html",
-      roles: ["user"],
+      role: ["user"],
       customHTML: `
       <a href="../customer/cart.html">
         <i class="fa fa-shopping-cart fa-lg" aria-hidden="true"></i>
@@ -26,16 +26,16 @@ import { updateCartCounter } from "./firebaseCart.js";
     {
       label: "Orders",
       href: "../admin/dashboard.html",
-      roles: ["admin"],
+      role: ["admin"],
     },
   ];
 
   // Try to get either "user" or "admin" from localStorage
   let currentUser =
-    JSON.parse(localStorage.getItem("user")) ||
-    JSON.parse(localStorage.getItem("admin"));
-  if (currentUser && currentUser.roles) {
-    console.log("Role is:", currentUser.roles); // "user" or "admin"
+    JSON.parse(localStorage.getItem("currentUser")) ||
+    JSON.parse(localStorage.getItem("currentUser"));
+  if (currentUser && currentUser.role) {
+    console.log("Role is:", currentUser.role); // "user" or "admin"
   } else {
     console.log("No user is logged in or role not found.");
   }
@@ -43,9 +43,9 @@ import { updateCartCounter } from "./firebaseCart.js";
   const navList = document.querySelector(".header__nav-list");
   if (navList) {
     navList.innerHTML = "";
-
+    
     for (const item of navItems) {
-      if (!item.roles || item.roles.includes(currentUser.roles)) {
+      if (!item.role || item.role.includes(currentUser?.role)) {
         const li = document.createElement("li");
         li.className = "header__nav-item";
 
@@ -68,9 +68,9 @@ import { updateCartCounter } from "./firebaseCart.js";
   var logoutBtn = document.querySelector(".header__logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
-      localStorage.removeItem("role");
+      localStorage.removeItem("currentUser");
       alert("Logged out!");
-      location.reload();
+      window.location.href = "../register.html";
     });
   }
 })();

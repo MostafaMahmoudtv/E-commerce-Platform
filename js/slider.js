@@ -1,3 +1,5 @@
+
+document.addEventListener("DOMContentLoaded", function () {
 const slides = document.querySelectorAll('.slide');
 const prev = document.querySelector('.prev');
 const next = document.querySelector('.next');
@@ -49,14 +51,14 @@ prev.addEventListener('click', () => {
 
 function resetInterval() {
   clearInterval(interval);
-  interval = setInterval(nextSlide, 5000);
+  interval = setInterval(nextSlide, 3000);
 }
 
 // Pause on hover
 const slider = document.getElementById('slider');
 slider.addEventListener('mouseenter', () => clearInterval(interval));
 slider.addEventListener('mouseleave', () => {
-  interval = setInterval(nextSlide, 5000);
+  interval = setInterval(nextSlide, 3000);
 });
 // adds 
 const sliderTrack = document.querySelector(".slider-track");
@@ -68,4 +70,4 @@ setInterval(() => {
   if (index >= totalAds) index = 0;
 
   sliderTrack.style.transform = `translateX(-${index * 100}%)`;
-}, 3000);
+}, 3000);});

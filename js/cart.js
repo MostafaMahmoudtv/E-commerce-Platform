@@ -18,7 +18,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
     return;
   }
-  
+
   cartContainer.innerHTML = "";
 
   cartItems.forEach((product) => {
@@ -29,8 +29,8 @@ window.addEventListener("DOMContentLoaded", async () => {
     card.classList.add("cart__item");
 
     card.innerHTML = `
-      <img src="${product.image}" alt="product image" />
-      <div class="product__name">${product.name}</div>
+      <img src="${product.image_url}" alt="product image" />
+      <div class="product__name">${product.title}</div>
       <div class="price">Unit Price: ${basePrice} LE</div>
       <div class="total">Total: <span class="total-price">${(
         basePrice * quantity
@@ -41,7 +41,7 @@ window.addEventListener("DOMContentLoaded", async () => {
           <span class="qty">${quantity}</span>
           <button class="increase">+</button>
         </div>
-        <button class="remove__btn">Remove</button>
+        <button class="remove__btn" id="remove__btn">Remove</button>
       </div>
     `;
 
@@ -98,3 +98,74 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   updateOrderTotal();
 });
+
+// Add this to cart.js (at the end of the file, before the last closing brace)
+
+document.querySelector(".complete_process_btn").addEventListener("click", async () => {
+  const userId = getUserId();
+  const cartItems = await getCartItems();
+  
+  if (!cartItems || cartItems.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const orderTotal = document.getElementById("order-total").textContent;
+  
+  const orderData = {
+    userId: userId,
+    items: cartItems,
+    total: orderTotal,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    // Show loading state
+    document.querySelector(".complete_process_btn").textContent = "Processing...";
+    document.querySelector(".complete_process_btn").disabled = true;
+
+    // Save order to Firebase
+    await saveOrder(orderData);
+    
+    // Clear the cart
+    await clearCart(userId);
+    
+    // Update UI
+    document.getElementById("my__products").innerHTML = "";
+    document.getElementById("cart__title").textContent = "Order Placed Successfully!";
+    document.getElementById("full__Process").innerHTML = `
+      <div class="order-success">
+        <p>Your order is being processed. You can view your order history in your account.</p>
+        <a class="cart_isempty_btn" href="/customer/home.html">Back to Home</a>
+      </div>
+    `;
+    
+    // Update cart counter
+    updateCartCounter();
+  } catch (error) {
+    console.error("Error completing order:", error);
+    alert("There was an error processing your order. Please try again.");
+    document.querySelector(".complete_process_btn").textContent = "Complete Process";
+    document.querySelector(".complete_process_btn").disabled = false;
+  }
+});
+
+async function saveOrder(orderData) {
+  const ordersRef = collection(db, "orders");
+  await addDoc(ordersRef, orderData);
+}
+
+async function clearCart(userId) {
+  const cartItemsRef = collection(db, "cart", userId, "items");
+  const snapshot = await getDocs(cartItemsRef);
+  
+  const deletePromises = [];
+  snapshot.forEach((doc) => {
+    deletePromises.push(deleteDoc(doc.ref));
+  });
+  
+  await Promise.all(deletePromises);
+}
+
+const getUserId = () => localStorage.getItem("uid") || "guest";
