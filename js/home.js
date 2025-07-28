@@ -4,7 +4,7 @@ import { createProductCard } from "./productCard.js";
 // Globals
 let currentPage = 1;
 let currentType = "pizza"; // default
-const recipesPerPage = 6;
+const recipesPerPage = 8;
 let allRecipes = [];
 const isAdmin = true;
 

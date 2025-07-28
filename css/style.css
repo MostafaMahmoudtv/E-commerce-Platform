@@ -277,7 +277,7 @@ body {
 }
 .wishlist__container__title {
   margin: 0;
-  padding: 20px;
+  padding: 80px 10px;
 }
 .wishlist__container__paragraph {
   margin: 10px;
@@ -294,6 +294,7 @@ body {
   overflow: hidden;
   transition: transform 0.3s ease;
   display: flex;
+  height: 375px;
   margin: 10px;
   flex-direction: column;
 }
@@ -494,6 +495,7 @@ body {
 
   display: flex;
   height: auto;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
