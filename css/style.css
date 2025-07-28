@@ -13,6 +13,8 @@
   --color-danger: #dc3545;
   --color-danger-hover: #c82333;
   --radius: 16px;
+  --spinner-border: 5px solid #c8e6c9;
+  --spinner-top-color: #66bb6a;
 }
 
 /* start Global  */
@@ -490,6 +492,25 @@ a {
   transform: scale(1.015);
   transform-origin: right center; /* keeps button anchored inward */
 }
+
+/* Spinner Style */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: var(--spinner-border);
+  border-top-color: var(--spinner-top-color);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+/* Optional: hide by default */
+.spinner--hidden {
+  display: none;
+}
 /* === Products Section === */
 
 /* start main  */
@@ -500,6 +521,7 @@ a {
   max-width: 1500px;
   margin: 0 auto;
   padding: 0 20px;
+  position: relative;
 }
 
 .main__filters {
@@ -618,6 +640,7 @@ a {
   font-size: 0.9rem;
   color: var(--color-text);
 }
+/* TODO: no need to use laib */
 @media (max-width: 768px) {
   .main {
     flex-direction: column;
@@ -660,9 +683,10 @@ a {
 }
 
 .pagination__btn--active {
-  background-color: var(--color-primary);
-  color: var(--color-light);
+  background-color: var(--color-light);
+  color: var(--color-primary);
   font-weight: bold;
+  border: 2px solid var(--color-primary);
 }
 
 /* === Footer === */
