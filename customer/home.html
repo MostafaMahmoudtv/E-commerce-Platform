@@ -8,66 +8,187 @@
   </head>
   <body>
     <div id="header"></div>
-    <section class="promo">
-      <div class="promo__content">
-        <div class="promo__info">
-          <h2 class="promo__title">Exclusive Summer Sale!</h2>
-          <p class="promo__description">
-            Up to 50% off selected items. Don’t miss out!
-          </p>
+
+    <div class="container">
+      <section class="promo">
+        <div class="promo__content">
+          <div class="promo__info">
+            <h2 class="promo__title">Exclusive Summer Sale!</h2>
+            <p class="promo__description">
+              Up to 50% off selected items. Don't miss out!
+            </p>
+          </div>
+          <div class="promo__cta">
+            <button class="promo__cta-btn">Shop Now</button>
+          </div>
         </div>
-        <div class="promo__cta">
-          <button class="promo__cta-btn">Shop Now</button>
+      </section>
+
+      <main class="main">
+        <div class="main__filters">
+          <div class="main__filters-header">
+            <h3 class="main__filters-title">Filter Products</h3>
+            <button class="main__filters-clear" type="button">Clear All</button>
+          </div>
+          <div class="main__filters-divider"></div>
+          <div class="main__filters-group">
+            <h4 class="main__filters-label">Category</h4>
+            <label><input type="checkbox" /> Electronics</label>
+            <label><input type="checkbox" /> Clothing</label>
+            <label><input type="checkbox" /> Fitness</label>
+          </div>
+          <div class="main__filters-divider"></div>
+          <div class="main__filters-group">
+            <h4 class="main__filters-label">Price Range</h4>
+            <div class="main__filters-range">
+              <div class="price-input">
+                <input type="number" min="0" max="500" placeholder="From" />
+                <span class="currency">LE</span>
+              </div>
+              <span>–</span>
+              <div class="price-input">
+                <input type="number" min="0" max="500" placeholder="To" />
+                <span class="currency">LE</span>
+              </div>
+            </div>
+          </div>
+          <div class="main__ads">
+            <h4 class="main__ads-title">Sponsored Ads</h4>
+            <div class="main__ads-content">
+              <div class="ad-item">Ad 1: Amazing Deals in Beni Suef!</div>
+              <div class="ad-item">Ad 2: Your business here 🚀</div>
+            </div>
+          </div>
         </div>
+
+        <div class="main__products" id="productGrid">
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="../assets/product.png"
+                alt="Product image"
+                class="product-card__image"
+              />
+            </div>
+            <div class="product-card__content">
+              <p class="product-card__category">Category</p>
+              <h2 class="product-card__name">Product Name</h2>
+              <p class="product-card__price">$XX.XX</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="pagination">
+        <button class="pagination__btn" data-page="prev">&laquo;</button>
+        <button class="pagination__btn pagination__btn--active" data-page="1">
+          1
+        </button>
+        <button class="pagination__btn" data-page="2">2</button>
+        <button class="pagination__btn" data-page="3">3</button>
+        <button class="pagination__btn" data-page="next">&raquo;</button>
       </div>
-    </section>
-    <main class="main">
-      <aside class="main__filters">
-        <div class="main__filters-header">
-          <h3 class="main__filters-title">Filter Products</h3>
-          <button class="main__filters-clear" type="button">Clear All</button>
-        </div>
-        <div class="main__filters-divider"></div>
-        <div class="main__filters-group">
-          <h4 class="main__filters-label">Category</h4>
-          <label><input type="checkbox" /> Electronics</label>
-          <label><input type="checkbox" /> Clothing</label>
-          <label><input type="checkbox" /> Fitness</label>
-        </div>
-        <div class="main__filters-divider"></div>
-        <div class="main__filters-group">
-          <h4 class="main__filters-label">Price Range</h4>
-          <div class="main__filters-range">
-            <div class="price-input">
-              <input type="number" min="0" max="500" placeholder="From" />
-              <span class="currency">LE</span>
-            </div>
-            <span>–</span>
-            <div class="price-input">
-              <input type="number" min="0" max="500" placeholder="To" />
-              <span class="currency">LE</span>
-            </div>
-          </div>
-        </div>
-        <div class="main__ads">
-          <h4 class="main__ads-title">Sponsored Ads</h4>
-          <div class="main__ads-content">
-            <div class="ad-item">Ad 1: Amazing Deals in Beni Suef!</div>
-            <div class="ad-item">Ad 2: Your business here 🚀</div>
-          </div>
-        </div>
-      </aside>
-
-      <section class="main__products" id="productGrid"></section>
-    </main>
-
-    <div class="pagination">
-      <button class="pagination__btn" data-page="prev">&laquo;</button>
-      <button class="pagination__btn pagination__btn--active" data-page="1">1</button>
-      <button class="pagination__btn" data-page="2">2</button>
-      <button class="pagination__btn" data-page="3">3</button>
-      <button class="pagination__btn" data-page="next">&raquo;</button>
     </div>
+
     <div id="footer"></div>
     <script src="/js/layout.js"></script>
   </body>
