@@ -1,6 +1,8 @@
 // productCard.js
 
+
 export function createProductCard(recipe, isAdmin = false) {
+  
   var card = document.createElement("article");
   card.className = "product-card";
 
@@ -11,7 +13,10 @@ export function createProductCard(recipe, isAdmin = false) {
       <img src="${recipe.image_url}" alt="${
     recipe.title
   }" class="product-card__image" />
-    </div>
+
+    </div> 
+     <i class="fa fa-heart-o fa-2x Heart__icon"></i>
+
     <div class="product-card__content">
       <p class="product-card__category">${recipe.publisher}</p>
       <h2 class="product-card__name">${recipe.title}</h2>
@@ -29,6 +34,23 @@ export function createProductCard(recipe, isAdmin = false) {
       }
     </div>
   `;
+  const heartIcon = card.querySelector(".Heart__icon");
+heartIcon.addEventListener("click", () => {
+  heartIcon.classList.toggle("fa-heart-o");
+  heartIcon.classList.toggle("fa-heart");
+
+  const counterEl = document.getElementById("wishlist-count");
+  let count = parseInt(counterEl.textContent);
+
+  if (heartIcon.classList.contains("fa-heart")) {
+    count++;
+  } else {
+    count = Math.max(0, count - 1);
+  }
+
+  counterEl.textContent = count;
+});
+
 
   return card;
 }
