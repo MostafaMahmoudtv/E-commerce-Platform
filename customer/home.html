@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ShopSmart</title>
+    <title>MealHub</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
@@ -56,33 +56,18 @@
             </div>
           </div>
         </div>
-
-        <div class="main__products" id="productGrid">
-          <div class="product-card">
-            <div class="product-card__image-wrapper">
-              <img
-                src="../assets/product.png"
-                alt="Product image"
-                class="product-card__image"
-              />
-            </div>
-            <div class="product-card__content">
-              <p class="product-card__category">Category</p>
-              <h2 class="product-card__name">Product Name</h2>
-              <p class="product-card__price">$XX.XX</p>
-            </div>
-          </div>
-        </div>
+        <div id="spinner" class="spinner spinner--hidden"></div>
+        <div class="main__products" id="productGrid"></div>
       </main>
-      
-      <div class="pagination">
-        <button class="pagination__btn" data-page="prev">&laquo;</button>
+
+      <div class="pagination" id="paginationContainer">
+        <!-- <button class="pagination__btn" data-page="prev">&laquo;</button>
         <button class="pagination__btn pagination__btn--active" data-page="1">
           1
         </button>
         <button class="pagination__btn" data-page="2">2</button>
         <button class="pagination__btn" data-page="3">3</button>
-        <button class="pagination__btn" data-page="next">&raquo;</button>
+        <button class="pagination__btn" data-page="next">&raquo;</button> -->
       </div>
     </div>
     <div id="footer"></div>

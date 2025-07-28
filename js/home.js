@@ -1,25 +1,28 @@
 // home.js
 import { createProductCard } from "./productCard.js";
+import { renderPagination } from "./pagination.js";
+import { startSpinner, stopSpinner } from "./spinner.js";
+
 
 // Globals
-let currentPage = 1;
-let currentType = "pizza"; // default
-const recipesPerPage = 8;
-let allRecipes = [];
-const isAdmin = true;
+var currentPage = 1;
+var currentType = "pizza"; // default
+var recipesPerPage = 8;
+var allRecipes = [];
+var isAdmin = false;
 
 // DOM Elements
-const grid = document.getElementById("productGrid");
-const paginationBtns = document.querySelectorAll(".pagination__btn");
-const categoryFilters = document.getElementById("categoryFilters");
+var grid = document.getElementById("productGrid");
+var categoryFilters = document.getElementById( "categoryFilters" );
+
 
 // Supported Categories
-const categories = ["Pizza", "Pasta", "Salad", "Beef"];
+var categories = ["Pizza", "Pasta", "Salad", "Beef"];
 
 // Render category filters dynamically
 function renderCategoryFilters() {
-  for (const category of categories) {
-    const label = document.createElement("label");
+  for (var category of categories) {
+    var label = document.createElement("label");
     label.innerHTML = `
       <input type="checkbox" value="${category.toLowerCase()}" ${
       category.toLowerCase() === currentType ? "checked" : ""
@@ -27,89 +30,98 @@ function renderCategoryFilters() {
     `;
     categoryFilters.appendChild(label);
   }
+  // Listen for checkbox changes
+  categoryFilters.addEventListener("change", applyFilters);
+}
 
-  categoryFilters.addEventListener("change", (e) => {
-    if (e.target.tagName === "INPUT" && e.target.type === "checkbox") {
-      const selected = Array.from(
-        categoryFilters.querySelectorAll("input:checked")
-      ).map((input) => input.value);
+//Handle search + category filtering together
+function applyFilters() {
+  //itirate through checkboxes to get selected categories
+  var selectedCategories = Array.from(
+    categoryFilters.querySelectorAll("input:checked")
+  ).map((input) => input.value);
 
-      currentType = selected[0] || "pizza"; // Pick first selected or fallback
-      getData(currentType);
-    }
-  });
+  currentType = selectedCategories.length ? selectedCategories.join(",") : "pizza";
+
+  // Trigger fetch with combined logic
+  getData(currentType);
 }
 
 // Fetch recipe data via XMLHttpRequest
-function getData(type) {
-  currentType = type;
+function getData(type, query = "") {
   grid.innerHTML = "";
   allRecipes = [];
 
-  const xhr = new XMLHttpRequest();
+  startSpinner();
+
+  // check input query length
+  var searchTerm = query.length >= 2 ? query : type;
+
+  var xhr = new XMLHttpRequest();
   xhr.open(
     "GET",
-    `https://forkify-api.herokuapp.com/api/v2/recipes?search=${type}`
+    `https://forkify-api.herokuapp.com/api/v2/recipes?search=${searchTerm}`
   );
   xhr.onload = function () {
     if (xhr.status === 200) {
-      const response = JSON.parse(xhr.responseText);
+      var response = JSON.parse(xhr.responseText);
       allRecipes = response.data.recipes;
       currentPage = 1;
-      updatePagination();
+
       displayPage(currentPage);
     } else {
+      document.getElementById("paginationContainer").innerHTML = "";
       grid.innerHTML = "<p class='error'>Error loading recipes.</p>";
+      stopSpinner();
     }
   };
   xhr.onerror = function () {
+    document.getElementById("paginationContainer").innerHTML = "";
     grid.innerHTML = "<p class='error'>Request failed.</p>";
+    stopSpinner();
   };
   xhr.send();
 }
 
 // Display paginated recipe cards
 function displayPage(page) {
-  grid.innerHTML = "";
-  const start = (page - 1) * recipesPerPage;
-  const end = start + recipesPerPage;
-  const recipes = allRecipes.slice(start, end);
+  currentPage = page;
 
-  for (const recipe of recipes) {
-    const card = createProductCard(recipe, isAdmin);
-    grid.appendChild(card);
-  }
-}
+  startSpinner();
 
-// Pagination logic
-for (const btn of paginationBtns) {
-  btn.addEventListener("click", () => {
-    const page = btn.dataset.page;
-    const maxPages = Math.ceil(allRecipes.length / recipesPerPage);
+  grid.classList.add("fade-out");
 
-    if (page === "prev" && currentPage > 1) {
-      currentPage--;
-    } else if (page === "next" && currentPage < maxPages) {
-      currentPage++;
-    } else if (!isNaN(page)) {
-      currentPage = +page;
+  // Wait for animation to finish (150ms)
+  setTimeout(() => {
+    grid.innerHTML = ""; // Clear old content
+    grid.classList.remove( "fade-out" ); // Reset opacity for new content
+    
+    var start = (page - 1) * recipesPerPage;
+    var end = start + recipesPerPage;
+    var recipes = allRecipes.slice(start, end);
+
+    for (var recipe of recipes) {
+      var card = createProductCard(recipe, isAdmin);
+      grid.appendChild(card);
     }
+    // Stop spinner after content is loaded
+    stopSpinner();
 
-    updatePagination();
-    displayPage(currentPage);
-  });
+    var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
+    if ( totalPages <= 1 ) return;
+    
+    renderPagination(
+      "paginationContainer",
+      totalPages,
+      currentPage,
+      (newPage) => {
+        currentPage = newPage;
+        displayPage(newPage);
+      }
+    );
+  }, 150); // match CSS transition duration
 }
 
-// Highlight active page
-function updatePagination() {
-  for (const btn of paginationBtns) {
-    btn.classList.remove("pagination__btn--active");
-    if (btn.dataset.page == currentPage) {
-      btn.classList.add("pagination__btn--active");
-    }
-  }
-}
-
-// 🚀 Init
+// Initialize filters and fetch data
 renderCategoryFilters();
 getData(currentType);
