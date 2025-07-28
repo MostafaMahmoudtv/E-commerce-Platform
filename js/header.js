@@ -1,15 +1,38 @@
 //use Immediately Invoked Function Expression (IIFE), to avoid polluting the global scope
 ( function initHeader() {
-  const userRole = localStorage.getItem("role") || "user";
+  var userRole = localStorage.getItem("role") || "user";
 
-  const navItems = [
-    { label: "Home", href: "../customer/home.html" },
-    { label: "Wishlist", href: "../customer/whishlist.html" },
-    { label: "Cart", href: "../customer/cart.html", roles: ["user"] },
-    { label: "Orders", href: "../admin/dashboard.html", roles: ["admin"] },
+  var navItems = [
+    {
+      label: "Home",
+      href: "../customer/home.html",
+    },
+    {
+      href: "../customer/whishlist.html",
+      customHTML: `
+      <a href="../customer/whishlist.html" class="wishlist__icon-wrapper">
+        <i class="fa fa-heart-o fa-lg"></i>
+        <span id="wishlist-count" class="wishlist__badge">0</span>
+      </a>
+    `,
+    },
+    {
+      href: "../customer/cart.html",
+      roles: ["user"],
+      customHTML: `
+      <a href="../customer/cart.html">
+        <i class="fa fa-shopping-cart fa-lg" aria-hidden="true"></i>
+      </a>
+    `,
+    },
+    {
+      label: "Orders",
+      href: "../admin/dashboard.html",
+      roles: ["admin"],
+    },
   ];
 
-  const navList = document.querySelector(".header__nav-list");
+  var navList = document.querySelector(".header__nav-list");
   if (navList) {
     navList.innerHTML = "";
 

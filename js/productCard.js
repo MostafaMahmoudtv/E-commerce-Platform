@@ -35,22 +35,21 @@ export function createProductCard(recipe, isAdmin = false) {
     </div>
   `;
   const heartIcon = card.querySelector(".Heart__icon");
-heartIcon.addEventListener("click", () => {
-  heartIcon.classList.toggle("fa-heart-o");
-  heartIcon.classList.toggle("fa-heart");
+  heartIcon.addEventListener("click", () => {
+    heartIcon.classList.toggle("fa-heart-o");
+    heartIcon.classList.toggle("fa-heart");
 
-  const counterEl = document.getElementById("wishlist-count");
-  let count = parseInt(counterEl.textContent);
+    const counterEl = document.getElementById("wishlist-count");
+    let count = parseInt(counterEl.textContent);
 
-  if (heartIcon.classList.contains("fa-heart")) {
-    count++;
-  } else {
-    count = Math.max(0, count - 1);
-  }
+    if (heartIcon.classList.contains("fa-heart")) {
+      count++;
+    } else {
+      count = Math.max(0, count - 1);
+    }
 
-  counterEl.textContent = count;
-});
-
+    counterEl.textContent = count;
+  });
 
   return card;
 }
