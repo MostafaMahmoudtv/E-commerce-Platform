@@ -1,6 +1,5 @@
 //use Immediately Invoked Function Expression (IIFE), to avoid polluting the global scope
 ( function initHeader() {
-  var userRole = localStorage.getItem("role") || "user";
 
   var navItems = [
     {
@@ -32,20 +31,26 @@
     },
   ];
 
-  var navList = document.querySelector(".header__nav-list");
+  const userRole = localStorage.getItem("role"); // 'user' or 'admin'
+
+  const navList = document.querySelector(".header__nav-list");
   if (navList) {
     navList.innerHTML = "";
 
-    for (var item of navItems) {
+    for (const item of navItems) {
       if (!item.roles || item.roles.includes(userRole)) {
-        var li = document.createElement("li");
+        const li = document.createElement("li");
         li.className = "header__nav-item";
 
-        var a = document.createElement("a");
-        a.href = item.href;
-        a.textContent = item.label;
+        if (item.customHTML) {
+          li.innerHTML = item.customHTML; // Render icon/badge content
+        } else {
+          const a = document.createElement("a");
+          a.href = item.href;
+          a.textContent = item.label;
+          li.appendChild(a);
+        }
 
-        li.appendChild(a);
         navList.appendChild(li);
       }
     }
