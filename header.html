@@ -3,15 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
     <title>Header</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
     <header class="header">
       <nav class="header__navbar">
-        <h1 class="header__logo">MealHub</h1>
+        <h1 class="header__logo"><a href="./home.html">MealHub </a></h1>
+        <ul class="header__nav-list">
+          <li class="header__nav-item"><a href="./home.html">Home</a></li>
+          <li class="header__nav-item">
+            <a href="./whishlist.html" class="wishlist__icon-wrapper">
+              <i class="fa fa-heart-o fa-lg"></i>
+              <span id="wishlist-count" class="wishlist__badge">0</span>
+            </a>
+          </li>
+          <li class="header__nav-item">
+            <a href="./cart.html"
+              ><i class="fa fa-shopping-cart fa-lg" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li class="header__nav-item"><a href="#">Orders</a></li>
+        </ul>
 
-        <ul class="header__nav-list"></ul>
 
         <input
           type="text"
