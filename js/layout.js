@@ -16,10 +16,5 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((res) => res.text())
     .then((html) => {
       document.getElementById("footer").innerHTML = html;
-
-      // Inject footer.js script AFTER the footer is loaded
-      const footerScript = document.createElement("script");
-      footerScript.src = "/js/footer.js"; 
-      document.body.appendChild(footerScript);
-    });
+    })
 });

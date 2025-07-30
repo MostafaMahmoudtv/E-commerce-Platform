@@ -2,7 +2,7 @@
 import { createProductCard } from "./productCard.js";
 import { renderPagination } from "./pagination.js";
 import { startSpinner, stopSpinner } from "./spinner.js";
-
+import { db, collection, getDocs } from "./firebase-config.js";
 
 // Globals
 var currentPage = 1;
@@ -17,7 +17,7 @@ var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Pizza", "Pasta", "Salad", "Beef"];
+var categories = ["Pizza", "Pasta", "Salad", "Beef", "Chicken", "Dessert"];
 
 // Render category filters dynamically
 function renderCategoryFilters() {
@@ -41,46 +41,39 @@ function applyFilters() {
     categoryFilters.querySelectorAll("input:checked")
   ).map((input) => input.value);
 
-  currentType = selectedCategories.length ? selectedCategories.join(",") : "pizza";
+  currentType = selectedCategories.length ? selectedCategories : ["pizza"];
 
   // Trigger fetch with combined logic
   getData(currentType);
 }
 
 // Fetch recipe data via XMLHttpRequest
-function getData(type, query = "") {
+function getData(category) {
   grid.innerHTML = "";
   allRecipes = [];
 
   startSpinner();
 
-  // check input query length
-  var searchTerm = query.length >= 2 ? query : type;
+  var colRef = collection(db, "products");
 
-  var xhr = new XMLHttpRequest();
-  xhr.open(
-    "GET",
-    `https://forkify-api.herokuapp.com/api/v2/recipes?search=${searchTerm}`
-  );
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      var response = JSON.parse(xhr.responseText);
-      allRecipes = response.data.recipes;
+  getDocs(colRef)
+    .then(function (snapshot) {
+      snapshot.forEach(function (doc) {
+        var data = doc.data();
+        if (category.includes(data.category.toLowerCase())) {
+          data.id = doc.id;
+          allRecipes.push(data);
+        }
+      });
+
       currentPage = 1;
 
       displayPage(currentPage);
-    } else {
+    }).catch(function () {
       document.getElementById("paginationContainer").innerHTML = "";
       grid.innerHTML = "<p class='error'>Error loading recipes.</p>";
       stopSpinner();
-    }
-  };
-  xhr.onerror = function () {
-    document.getElementById("paginationContainer").innerHTML = "";
-    grid.innerHTML = "<p class='error'>Request failed.</p>";
-    stopSpinner();
-  };
-  xhr.send();
+    });
 }
 
 // Display paginated recipe cards
