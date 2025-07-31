@@ -11,6 +11,8 @@
       <input type="text" name="image_url" placeholder="Image URL" required />
       <input type="text" name="publisher" placeholder="Publisher" required />
       <input type="text" name="category" placeholder="Category" required />
+      <input type="text" name="Price" placeholder="Price" required />
+      <input type="text" name="describtion" placeholder="describtion" required />
       <button type="submit">Add Product</button>
     </form>
 
@@ -28,7 +30,7 @@
         const data = Object.fromEntries(new FormData(form).entries());
 
         addDoc(collection(db, "products"), data)
-          .then(() => alert("Product added"))
+          .then(() => {alert("Product added"); form.reset();})
           .catch((err) => alert("Error: " + err.message));
       };
     </script>

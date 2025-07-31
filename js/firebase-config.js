@@ -1,21 +1,33 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import {
   deleteDoc,
+  doc,
+  getDoc,
   getFirestore,
+  updateDoc,
   collection,
   getDocs,
   addDoc,
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 // Firebase config
-var firebaseConfig = {
-  apiKey: "AIzaSyBya5BOpLeSwQl5fMxpyxkf_j-5avxYY6U",
-  authDomain: "iti-ecommerceapp.firebaseapp.com",
-  projectId: "iti-ecommerceapp",
-  storageBucket: "iti-ecommerceapp.firebasestorage.app",
-  messagingSenderId: "216043827911",
-  appId: "1:216043827911:web:205694d94ce4fa651984e2",
-  measurementId: "G-61GLJXD5YC",
+// var firebaseConfig = {
+//   apiKey: "AIzaSyBya5BOpLeSwQl5fMxpyxkf_j-5avxYY6U",
+//   authDomain: "iti-ecommerceapp.firebaseapp.com",
+//   projectId: "iti-ecommerceapp",
+//   storageBucket: "iti-ecommerceapp.firebasestorage.app",
+//   messagingSenderId: "216043827911",
+//   appId: "1:216043827911:web:205694d94ce4fa651984e2",
+//   measurementId: "G-61GLJXD5YC",
+// };
+const firebaseConfig = {
+  apiKey: "AIzaSyB3DRh_34mRaJMqzsTT6rKOUCfwYr5Vajk",
+  authDomain: "iti-ecommerceapp-31b65.firebaseapp.com",
+  projectId: "iti-ecommerceapp-31b65",
+  storageBucket: "iti-ecommerceapp-31b65.firebasestorage.app",
+  messagingSenderId: "776409788872",
+  appId: "1:776409788872:web:4999febeeac8c8d57d10fd",
+  measurementId: "G-QN3H8XXNDZ",
 };
 
 var app = initializeApp(firebaseConfig);
@@ -49,6 +61,8 @@ function fetchAndSaveCategory(category) {
           id: recipe.id,
           publisher: recipe.publisher,
           category: category.toLowerCase(),
+          price: (Math.random() * 50 + 10).toFixed(2),
+          describtion: "No description available",
         };
 
         addDoc(colRef, product)
@@ -98,4 +112,4 @@ function deleteAllProducts() {
 
 // Call it ONCE (remove or comment it after running!)
 // deleteAllProducts();
-export { deleteDoc, db, collection, getDocs, addDoc };
+export { deleteDoc, db, collection, getDocs, addDoc, getDoc, doc, updateDoc };
