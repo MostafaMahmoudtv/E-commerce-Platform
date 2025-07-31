@@ -9,7 +9,7 @@ var currentPage = 1;
 var currentType = "pizza"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-var isAdmin = true;
+var isAdmin = false;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
