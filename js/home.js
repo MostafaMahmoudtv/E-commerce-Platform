@@ -3,16 +3,19 @@ import { createProductCard } from "./productCard.js";
 import { renderPagination } from "./pagination.js";
 import { startSpinner, stopSpinner } from "./spinner.js";
 import { db, collection, getDocs } from "./firebase-config.js";
+import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "pizza"; // default
+var currentType = "chicken"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 var isAdmin = true;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
+var fetchedCountEl = document.getElementById("fetchedCount");
+var totalCountEl = document.getElementById("totalCount");
 var categoryFilters = document.getElementById( "categoryFilters" );
 
 
@@ -58,14 +61,18 @@ function getData(category) {
 
   getDocs(colRef)
     .then(function (snapshot) {
+      var total=0
       snapshot.forEach(function (doc) {
         var data = doc.data();
         if (category.includes(data.category.toLowerCase())) {
           data.id = doc.id;
           allRecipes.push(data);
         }
+        total++;
       });
 
+      fetchedCountEl.textContent = allRecipes.length;
+      totalCountEl.textContent = total;
       currentPage = 1;
 
       displayPage(currentPage);
@@ -99,6 +106,12 @@ function displayPage(page) {
     }
     // Stop spinner after content is loaded
     stopSpinner();
+    
+    if (isAdmin) {
+      bindAdminActions(recipe.id);
+    }else {
+      bindAddToCart(recipe.id);
+    }
 
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
     if ( totalPages <= 1 ) return;
@@ -117,4 +130,50 @@ function displayPage(page) {
 
 // Initialize filters and fetch data
 renderCategoryFilters();
-getData(currentType);
+getData( currentType );
+
+function bindAdminActions() {
+    var deleteButtons = document.querySelectorAll(
+      ".product-card__btn--delete"
+    );
+    for ( var i = 0; i < deleteButtons.length; i++ ) {
+      deleteButtons[ i ].addEventListener( "click", function () {
+        var id = this.getAttribute( "data-id" );
+        
+        // Delete the product using Firebase SDK
+        var docRef = doc(db, "products", id);
+        deleteDoc(docRef)
+          .then(function () {
+            alert("Deleted successfully");
+            getData(currentType); // refresh data
+          })
+          .catch(function (error) {
+            alert("Delete failed: " + error.message);
+          });
+      } );
+    }
+
+    var updateButtons = document.querySelectorAll(
+      ".product-card__btn--update"
+    );
+    for ( var j = 0; j < updateButtons.length; j++ ) {
+      updateButtons[ j ].addEventListener( "click", function () {
+        var id = this.getAttribute("data-id");
+        window.location.href = `../admin/updateProduct.html?id=${id}`;
+      } );
+    }
+  } 
+
+// Add to Cart functionality
+  function bindAddToCart() {
+    var addToCartButtons = document.querySelectorAll(
+      ".product-card__btn--primary"
+    );
+    for ( var k = 0; k < addToCartButtons.length; k++ ) {
+      addToCartButtons[ k ].addEventListener( "click", function () {
+        var id = this.getAttribute( "data-id" );
+        alert( "Added to cart: " + id );
+        // TODO: Implement cart logic here
+      } );
+    }
+  }

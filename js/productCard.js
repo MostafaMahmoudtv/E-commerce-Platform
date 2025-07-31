@@ -2,8 +2,7 @@ export function createProductCard(recipe, isAdmin = false) {
   var card = document.createElement("article");
   card.className = "product-card";
 
-  var price = (Math.random() * 50 + 10).toFixed(2);
-
+  const productId = recipe.id; console.log("Clicked update, ID:", recipe.id);
   card.innerHTML = `
     <div class="product-card__image-wrapper">
       <img src="${recipe.image_url}" alt="${recipe.title}" class="product-card__image" />
@@ -14,16 +13,16 @@ export function createProductCard(recipe, isAdmin = false) {
     <div class="product-card__content">
       <p class="product-card__category">${recipe.publisher}</p>
       <h2 class="product-card__name">${recipe.title}</h2>
-      <p class="product-card__price">LE ${price}</p>
+      <p class="product-card__price">LE ${recipe.Price}</p>
     </div>
 
     <div class="product-card__actions">
       ${
-        isAdmin
-          ? `<button class="product-card__btn product-card__btn--update">🖉 Update</button>
-             <button class="product-card__btn product-card__btn--delete">🗑️ Delete</button>`
-          : `<button class="product-card__btn product-card__btn--primary">
-              <img src="/assets/cart-icon.png" alt="Cart Icon" class="product-card__btn-icon" />
+        isAdmin 
+          ? `<button class="product-card__btn product-card__btn--update" data-id="${productId}">🖉 Update</button>
+             <button class="product-card__btn product-card__btn--delete" data-id="${productId}">🗑️ Delete</button>`
+          : `<button class="product-card__btn product-card__btn--primary" data-id="${productId}">
+              <img src="/assets/cart-icon.png" alt="Cart Icon" class="product-card__btn-icon"/>
               Add to Cart
             </button>`
       }
@@ -46,7 +45,7 @@ export function createProductCard(recipe, isAdmin = false) {
       title: recipe.title,
       image: recipe.image_url,
       publisher: recipe.publisher,
-      price: price,
+      price: recipe.price,
     };
 
     if (heartIcon.classList.contains("fa-heart")) {
