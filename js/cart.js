@@ -11,43 +11,54 @@ window.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  cartContainer.innerHTML = ""; // امسح المحتوى القديم
+  cartContainer.innerHTML = "";
 
   cart.forEach((product, index) => {
     let quantity = 1;
+    let basePrice = parseFloat(product.price);
+    let totalPrice = basePrice * quantity;
 
     const card = document.createElement("div");
     card.classList.add("cart__item");
 
     card.innerHTML = `
-      <img src="${product.image}" alt="${product.title}" />
-      <div class="product__name">${product.title}</div>
-      <div class="price">Price: ${product.price} LE</div>
-      <div class="actions">
-        <div class="quantity">
-          <button class="decrease">-</button>
-          <span class="qty">${quantity}</span>
-          <button class="increase">+</button>
-        </div>
-        <button class="remove__btn">Remove</button>
+    <img src="${product.image}" alt="${product.title}" />
+    <div class="product__name">${product.title}</div>
+    <div class="total">Total: <span class="total-price">${totalPrice.toFixed(
+      2
+    )}</span> LE</div>
+    <div class="actions">
+      <div class="quantity">
+        <button class="decrease">-</button>
+        <span class="qty">${quantity}</span>
+        <button class="increase">+</button>
       </div>
-    `;
+      <button class="remove__btn">Remove</button>
+    </div>
+  `;
 
-    // زيادة الكمية
+    const qtyEl = card.querySelector(".qty");
+    const totalPriceEl = card.querySelector(".total-price");
+
     card.querySelector(".increase").addEventListener("click", () => {
       quantity++;
-      card.querySelector(".qty").textContent = quantity;
+      qtyEl.textContent = quantity;
+      updateTotal();
     });
 
-    // تقليل الكمية
     card.querySelector(".decrease").addEventListener("click", () => {
       if (quantity > 1) {
         quantity--;
-        card.querySelector(".qty").textContent = quantity;
+        qtyEl.textContent = quantity;
+        updateTotal();
       }
     });
 
-    // حذف المنتج
+    function updateTotal() {
+      totalPrice = basePrice * quantity;
+      totalPriceEl.textContent = totalPrice.toFixed(2);
+    }
+
     card.querySelector(".remove__btn").addEventListener("click", () => {
       cart.splice(index, 1);
       localStorage.setItem("cart", JSON.stringify(cart));
