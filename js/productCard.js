@@ -30,6 +30,42 @@ export function createProductCard(recipe, isAdmin = false) {
   `;
 
   const heartIcon = card.querySelector(".Heart__icon");
+  const addToCartBtn = card.querySelector(".product-card__btn--primary");
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener("click", () => {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const productId = recipe.recipe_id || recipe.id;
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: productId,
+          title: recipe.title,
+          image: recipe.image_url,
+          price: parseFloat(price),
+          quantity: 1
+        });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCounter();
+    });
+  }
+
+  function updateCartCounter() {
+    const counterEl = document.getElementById("cart-count");
+    if (!counterEl) return;
+    
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let totalItems = 0;
+    cart.forEach(item => totalItems += item.quantity);
+    counterEl.textContent = totalItems;
+  }
+
+  updateCartCounter();
 
   heartIcon.addEventListener("click", () => {
     heartIcon.classList.toggle("fa-heart-o");
