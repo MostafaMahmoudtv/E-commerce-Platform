@@ -4,10 +4,11 @@ import { renderPagination } from "./pagination.js";
 import { startSpinner, stopSpinner } from "./spinner.js";
 import { db, collection, getDocs } from "./firebase-config.js";
 import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { updateWishlistCounter } from "./firebaseWishlist.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "chicken"; // default
+var currentType = "dessert"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 var isAdmin = false;
@@ -20,10 +21,10 @@ var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Pizza", "Pasta", "Salad", "Beef", "Chicken", "Dessert"];
+var categories = ["Dessert"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
 
 // Render category filters dynamically
-function renderCategoryFilters() {
+async function renderCategoryFilters() {
   for (var category of categories) {
     var label = document.createElement("label");
     label.innerHTML = `
@@ -108,9 +109,9 @@ function displayPage(page) {
     stopSpinner();
     
     if (isAdmin) {
-      bindAdminActions(recipe.id);
+      bindAdminActions(); //recipe.id
     }else {
-      bindAddToCart(recipe.id);
+      bindAddToCart();//recipe.id
     }
 
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
@@ -129,7 +130,8 @@ function displayPage(page) {
 }
 
 // Initialize filters and fetch data
-renderCategoryFilters();
+await renderCategoryFilters();
+updateWishlistCounter();
 getData( currentType );
 
 function bindAdminActions() {
@@ -177,3 +179,22 @@ function bindAdminActions() {
       } );
     }
   }
+
+
+  async function fetchProductsWithoutCategory() {
+    const querySnapshot = await getDocs(collection(db, "products"));
+    const productsWithoutCategory = [];
+
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      if (!data.category) {
+        productsWithoutCategory.push({ id: doc.id, ...data });
+      }
+    });
+
+    console.log(
+      "Products with missing/undefined category:",
+      productsWithoutCategory
+    );
+  }
+  // fetchProductsWithoutCategory();
