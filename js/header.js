@@ -2,10 +2,7 @@
 ( function initHeader() {
 
   var navItems = [
-    {
-      label: "Home",
-      href: "../customer/home.html",
-    },
+  
     {
       href: "../customer/whishlist.html",
       customHTML: `
