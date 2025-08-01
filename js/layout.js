@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Inject header.js script AFTER the header is loaded
       const headerScript = document.createElement("script");
+      headerScript.type = "module";
       headerScript.src = "/js/header.js";
       document.body.appendChild(headerScript);
     });

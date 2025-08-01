@@ -1,5 +1,6 @@
 //use Immediately Invoked Function Expression (IIFE), to avoid polluting the global scope
-( function initHeader() {
+import { updateWishlistCounter } from "./firebaseWishlist.js";
+( async function initHeader() {
 
   var navItems = [
   
@@ -51,6 +52,7 @@
         navList.appendChild(li);
       }
     }
+    await updateWishlistCounter();
   }
 
   var searchInput = document.getElementById("searchInput");

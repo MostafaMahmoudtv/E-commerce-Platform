@@ -1,13 +1,18 @@
-window.addEventListener("DOMContentLoaded", () => {
-  const container = document.querySelector(".wishlist__products__container");
-  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-  const error = document.getElementById("error__btn");
-  if (wishlist.length === 0) {
-    container.innerHTML = `<p >Your wishlist is empty.</p>
+import {
+  firebaseGetWishlistItems,
+  firebaseRemoveFromWishlist,
+} from "./firebaseWishlist.js";
 
-    `;
-    error.innerHTML = `             <a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>
-`;
+window.addEventListener("DOMContentLoaded", async () => {
+  const container = document.querySelector(".wishlist__products__container");
+  // const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  const error = document.getElementById("error__btn");
+
+  const wishlist = await firebaseGetWishlistItems();
+
+  if (wishlist.length === 0) {
+    container.innerHTML = `<p >Your wishlist is empty.</p>`;
+    error.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
     return;
   }
 
@@ -17,7 +22,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     card.innerHTML = `
       <div class="product-card__image-wrapper">
-        <img src="${product.image}" alt="${product.title}" class="product-card__image" />
+        <img src="${product.image_url}" alt="${product.title}" class="product-card__image" />
       </div>
 
       <div class="product-card__content">
@@ -34,29 +39,17 @@ window.addEventListener("DOMContentLoaded", () => {
 
     card
       .querySelector(".product-card__btn--delete")
-      .addEventListener("click", () => {
-        const updatedWishlist = wishlist.filter(
-          (item) => item.id !== product.id
-        );
-        localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
-        location.reload();
+      .addEventListener("click", async () => {
+        await firebaseRemoveFromWishlist( product.id );
+        await updateWishlistCounter();
+        card.remove();
       });
 
     card
       .querySelector(".product-card__btn--primary")
-      .addEventListener("click", () => {
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        const alreadyInCart = cart.some((item) => item.id === product.id);
-        if (!alreadyInCart) {
-          cart.push(product);
-          localStorage.setItem("cart", JSON.stringify(cart));
-        }
-
-        const updatedWishlist = wishlist.filter(
-          (item) => item.id !== product.id
-        );
-        localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
+      .addEventListener("click", async () => {
+        // await addToCartlist(product);
+        await firebaseRemoveFromWishlist(product.id);
         location.href = "./cart.html";
       });
 
