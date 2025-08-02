@@ -5,7 +5,6 @@ window.addEventListener("DOMContentLoaded", () => {
   const orderTotalEl = document.getElementById("order-total");
 
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
-  let quantities = []; // نخزن الكميات لكل منتج
 
   if (cart.length === 0) {
     cartTitle.textContent = "Your cart is empty";
@@ -16,20 +15,17 @@ window.addEventListener("DOMContentLoaded", () => {
   cartContainer.innerHTML = "";
 
   cart.forEach((product, index) => {
-    let quantity = 1;
-    quantities[index] = quantity;
-
-    let basePrice = parseFloat(product.price);
-    let totalPrice = basePrice * quantity;
+    let quantity = product.quantity || 1;
+    const basePrice = parseFloat(product.price);
 
     const card = document.createElement("div");
     card.classList.add("cart__item");
 
     card.innerHTML = `
-      <img src="${product.image}" alt="${product.title}" />
+      <img src="${product.image_url}" alt="${product.title}" />
       <div class="product__name">${product.title}</div>
       <div class="price">Unit Price: ${basePrice} LE</div>
-      <div class="total">Total: <span class="total-price">${totalPrice.toFixed(2)}</span> LE</div>
+      <div class="total">Total: <span class="total-price">${(basePrice * quantity).toFixed(2)}</span> LE</div>
       <div class="actions">
         <div class="quantity">
           <button class="decrease">-</button>
@@ -43,11 +39,11 @@ window.addEventListener("DOMContentLoaded", () => {
     const qtyEl = card.querySelector(".qty");
     const totalPriceEl = card.querySelector(".total-price");
 
-    // تحديث السعر الإجمالي للمنتج
     function updateTotal() {
-      totalPrice = basePrice * quantity;
-      totalPriceEl.textContent = totalPrice.toFixed(2);
-      quantities[index] = quantity;
+      const total = basePrice * quantity;
+      totalPriceEl.textContent = total.toFixed(2);
+      cart[index].quantity = quantity;
+      localStorage.setItem("cart", JSON.stringify(cart));
       updateOrderTotal();
     }
 
@@ -70,25 +66,28 @@ window.addEventListener("DOMContentLoaded", () => {
     // حذف المنتج
     card.querySelector(".remove__btn").addEventListener("click", () => {
       cart.splice(index, 1);
-      quantities.splice(index, 1);
       localStorage.setItem("cart", JSON.stringify(cart));
-      location.reload();
+      card.remove();
+      updateOrderTotal();
+
+      if (cart.length === 0) {
+        cartTitle.textContent = "Your cart is empty";
+        fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
+      }
     });
 
     cartContainer.appendChild(card);
   });
 
-  // تحديث إجمالي الطلب النهائي
   function updateOrderTotal() {
     let total = 0;
-    cart.forEach((product, i) => {
-      const unitPrice = parseFloat(product.price);
-      total += unitPrice * quantities[i];
+    cart.forEach(item => {
+      const price = parseFloat(item.price);
+      const qty = item.quantity || 1;
+      total += price * qty;
     });
-
     orderTotalEl.textContent = `LE ${total.toFixed(2)}`;
   }
 
-  // أول مرة نحسب الإجمالي
   updateOrderTotal();
 });
