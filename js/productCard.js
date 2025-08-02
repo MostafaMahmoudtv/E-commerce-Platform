@@ -20,7 +20,7 @@ export function createProductCard( recipe, isAdmin = false) {
     <div class="product-card__content">
       <p class="product-card__category">${recipe.publisher}</p>
       <h2 class="product-card__name">${recipe.title}</h2>
-      <p class="product-card__price">LE ${recipe.Price}</p>
+      <p class="product-card__price">LE ${recipe.price}</p>
     </div>
 
     <div class="product-card__actions">

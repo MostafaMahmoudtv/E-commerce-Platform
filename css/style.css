@@ -293,8 +293,11 @@ a {
 }
 .wishlist__container__title {
   text-align: center;
-  margin: 20px;
+  margin: 40px;
+  font-weight: bold;
+  font-size: 2rem;
 }
+
 .wishlist__container__paragraph {
   text-align: center;
 }
