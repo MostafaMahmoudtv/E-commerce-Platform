@@ -47,14 +47,12 @@ window.addEventListener("DOMContentLoaded", () => {
       updateOrderTotal();
     }
 
-    // زيادة الكمية
     card.querySelector(".increase").addEventListener("click", () => {
       quantity++;
       qtyEl.textContent = quantity;
       updateTotal();
     });
 
-    // تقليل الكمية
     card.querySelector(".decrease").addEventListener("click", () => {
       if (quantity > 1) {
         quantity--;
@@ -63,7 +61,6 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // حذف المنتج
     card.querySelector(".remove__btn").addEventListener("click", () => {
       cart.splice(index, 1);
       localStorage.setItem("cart", JSON.stringify(cart));

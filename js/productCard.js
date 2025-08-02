@@ -5,11 +5,17 @@ import {
   firebaseRemoveFromWishlist,
 } from "./firebaseWishlist.js";
 
-export function createProductCard( recipe, isAdmin = false) {
-  var card = document.createElement("article");
+import {
+  addToCart,
+  updateCartCounter,
+} from "./cartStorage.js";
+
+export function createProductCard(recipe, isAdmin = false) {
+  const card = document.createElement("article");
   card.className = "product-card";
 
   const productId = recipe.id;
+
   card.innerHTML = `
     <div class="product-card__image-wrapper">
       <img src="${recipe.image_url}" alt="${recipe.title}" class="product-card__image" />
@@ -25,7 +31,7 @@ export function createProductCard( recipe, isAdmin = false) {
 
     <div class="product-card__actions">
       ${
-        isAdmin 
+        isAdmin
           ? `<button class="product-card__btn product-card__btn--update" data-id="${productId}">🖉 Update</button>
              <button class="product-card__btn product-card__btn--delete" data-id="${productId}">🗑️ Delete</button>`
           : `<button class="product-card__btn product-card__btn--primary" data-id="${productId}">
@@ -38,23 +44,30 @@ export function createProductCard( recipe, isAdmin = false) {
 
   if (!isAdmin) {
     const heartIcon = card.querySelector(".Heart__icon");
-    // Check if product is already in wishlist
+
+    // حالة الوِش ليست
     firebaseIsInWishlist(productId).then((exists) => {
       heartIcon.classList.toggle("fa-heart", exists);
       heartIcon.classList.toggle("fa-heart-o", !exists);
-    } );
-    
+    });
+
     heartIcon.addEventListener("click", async () => {
       const isActive = heartIcon.classList.contains("fa-heart");
       heartIcon.classList.toggle("fa-heart-o", isActive);
       heartIcon.classList.toggle("fa-heart", !isActive);
-      
+
       if (!isActive) {
         await firebaseAddToWishlist(recipe);
       } else {
         await firebaseRemoveFromWishlist(productId);
       }
       await updateWishlistCounter();
+    });
+
+    const addToCartBtn = card.querySelector(".product-card__btn--primary");
+    addToCartBtn.addEventListener("click", () => {
+      addToCart(recipe);
+      updateCartCounter();
     });
   }
 

@@ -78,9 +78,9 @@ window.addEventListener("DOMContentLoaded", async () => {
       card
         .querySelector(".product-card__btn--primary")
         .addEventListener("click", async () => {
-          addToCart(product); // أضف المنتج إلى cart
-          updateCartCounter(); // حدّث العداد
-          await firebaseRemoveFromWishlist(product.id); // احذفه من الويش ليست
+          addToCart(product); 
+          updateCartCounter(); 
+          await firebaseRemoveFromWishlist(product.id); 
           location.href = "./cart.html";
         });
 

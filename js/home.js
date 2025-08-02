@@ -5,6 +5,7 @@ import { startSpinner, stopSpinner } from "./spinner.js";
 import { db, collection, getDocs } from "./firebase-config.js";
 import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { updateWishlistCounter } from "./firebaseWishlist.js";
+import { addToCart, updateCartCounter } from "./cartStorage.js";
 
 // Globals
 var currentPage = 1;
@@ -174,8 +175,12 @@ function bindAdminActions() {
     for ( var k = 0; k < addToCartButtons.length; k++ ) {
       addToCartButtons[ k ].addEventListener( "click", function () {
         var id = this.getAttribute( "data-id" );
-        alert( "Added to cart: " + id );
-        // TODO: Implement cart logic here
+             var product = allRecipes.find((item) => item.id === id);
+      if (product) {
+        addToCart(product);         
+        updateCartCounter();        
+        window.location.href = "/customer/cart.html";  
+      }
       } );
     }
   }
