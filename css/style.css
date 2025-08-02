@@ -132,7 +132,7 @@ a {
   color: var(--color-text);
 }
 .container {
-  width: 100%;
+  width: 100vw;
   max-width: 100%;
   padding-top: 50px;
   margin: 0;
@@ -444,10 +444,12 @@ body, html {
 /* start slider */
 .slider {
   position: relative;
-  width: 100%;
+  width: 100vw;
+  max-width: 2000px;
   height: 70vh;
   overflow: hidden;
-  margin-bottom: 10vh;
+  margin: auto;
+  margin-bottom: 15vh;
     box-shadow: 0 5px 8px rgba(0, 0, 0, 0.1);
 
 }
@@ -507,7 +509,23 @@ body, html {
   opacity: 1;
   background: var(--color-primary);
 }
+.product-count-info {
+  font-size: 14px;
+  color: #666;
+  margin: 10px 0;
+  position: absolute;
+  top: -70px;
+  left: 295px;
+  padding: 8px 0;
+font-size: 1.3rem;
+font-weight: bold;
+  text-align: right;
+}
 
+.product-count-info span {
+  font-weight: bold;
+  color:var(--color-primary);
+}
 
 /* Spinner Style */
 .spinner {
