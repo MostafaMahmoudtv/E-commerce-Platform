@@ -1,12 +1,19 @@
-window.addEventListener("DOMContentLoaded", () => {
+import {
+  getCartItems,
+  removeFromCart,
+  updateCartCounter,
+  updateCartItemQuantity,
+} from "./firebaseCart.js";
+
+window.addEventListener("DOMContentLoaded", async() => {
   const cartContainer = document.getElementById("my__products");
   const cartTitle = document.getElementById("cart__title");
   const fullProcess = document.getElementById("full__Process");
   const orderTotalEl = document.getElementById("order-total");
 
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartItems = await getCartItems();
 
-  if (cart.length === 0) {
+  if (!cartItems || cartItems.length === 0) {
     cartTitle.textContent = "Your cart is empty";
     fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
     return;
@@ -14,7 +21,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   cartContainer.innerHTML = "";
 
-  cart.forEach((product, index) => {
+  cartItems.forEach((product) => {
     let quantity = product.quantity || 1;
     const basePrice = parseFloat(product.price);
 
@@ -39,38 +46,33 @@ window.addEventListener("DOMContentLoaded", () => {
     const qtyEl = card.querySelector(".qty");
     const totalPriceEl = card.querySelector(".total-price");
 
-    function updateTotal() {
-      const total = basePrice * quantity;
-      totalPriceEl.textContent = total.toFixed(2);
-      cart[index].quantity = quantity;
-      localStorage.setItem("cart", JSON.stringify(cart));
+    async function updateQuantity(newQty) {
+      quantity = newQty;
+      qtyEl.textContent = quantity;
+      totalPriceEl.textContent = (quantity * basePrice).toFixed(2);
+      await updateCartItemQuantity(product.id, quantity);
       updateOrderTotal();
     }
 
     card.querySelector(".increase").addEventListener("click", () => {
-      quantity++;
-      qtyEl.textContent = quantity;
-      updateTotal();
+      updateQuantity(quantity + 1);
     });
 
     card.querySelector(".decrease").addEventListener("click", () => {
-      if (quantity > 1) {
-        quantity--;
-        qtyEl.textContent = quantity;
-        updateTotal();
-      }
+      if (quantity > 1) updateQuantity(quantity - 1);
     });
 
-    card.querySelector(".remove__btn").addEventListener("click", () => {
-      cart.splice(index, 1);
-      localStorage.setItem("cart", JSON.stringify(cart));
+    card.querySelector(".remove__btn").addEventListener("click", async () => {
       card.remove();
       updateOrderTotal();
-
-      if (cart.length === 0) {
+      await removeFromCart(product.id);
+      updateCartCounter();
+      const remaining = cartContainer.querySelectorAll(".cart__item").length;
+      if (remaining) {
         cartTitle.textContent = "Your cart is empty";
         fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
       }
+      updateOrderTotal();
     });
 
     cartContainer.appendChild(card);
@@ -78,7 +80,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function updateOrderTotal() {
     let total = 0;
-    cart.forEach(item => {
+    cartItems.forEach((item) => {
       const price = parseFloat(item.price);
       const qty = item.quantity || 1;
       total += price * qty;

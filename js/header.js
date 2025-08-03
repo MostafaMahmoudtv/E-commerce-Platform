@@ -1,9 +1,9 @@
 //use Immediately Invoked Function Expression (IIFE), to avoid polluting the global scope
 import { updateWishlistCounter } from "./firebaseWishlist.js";
+import { updateCartCounter } from "./firebaseCart.js";
 ( async function initHeader() {
 
   var navItems = [
-  
     {
       href: "../customer/whishlist.html",
       customHTML: `
@@ -19,6 +19,7 @@ import { updateWishlistCounter } from "./firebaseWishlist.js";
       customHTML: `
       <a href="../customer/cart.html">
         <i class="fa fa-shopping-cart fa-lg" aria-hidden="true"></i>
+        <span id="cart-count" class="cart__badge">0</span>
       </a>
     `,
     },
@@ -53,14 +54,7 @@ import { updateWishlistCounter } from "./firebaseWishlist.js";
       }
     }
     await updateWishlistCounter();
-  }
-
-  var searchInput = document.getElementById("searchInput");
-  if (searchInput) {
-    searchInput.addEventListener("input", function (e) {
-      var query = e.target.value.trim().toLowerCase();
-      console.log("Search query:", query);
-    });
+    await updateCartCounter();
   }
 
   var logoutBtn = document.querySelector(".header__logout-btn");
