@@ -2,7 +2,7 @@ import {
   firebaseGetWishlistItems,
   firebaseRemoveFromWishlist,
 } from "./firebaseWishlist.js";
-import { addToCart, updateCartCounter } from "./cartStorage.js";
+import { addToCart, updateCartCounter } from "./firebaseCart.js";
 window.addEventListener("DOMContentLoaded", async () => {
   const container = document.querySelector(".wishlist__products__container");
   const error = document.getElementById("error__btn");
@@ -78,8 +78,8 @@ window.addEventListener("DOMContentLoaded", async () => {
       card
         .querySelector(".product-card__btn--primary")
         .addEventListener("click", async () => {
-          addToCart(product); 
-          updateCartCounter(); 
+          await addToCart(product); 
+          await updateCartCounter(); 
           await firebaseRemoveFromWishlist(product.id); 
           location.href = "./cart.html";
         });

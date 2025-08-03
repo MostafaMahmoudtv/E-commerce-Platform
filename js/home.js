@@ -5,7 +5,7 @@ import { startSpinner, stopSpinner } from "./spinner.js";
 import { db, collection, getDocs } from "./firebase-config.js";
 import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { updateWishlistCounter } from "./firebaseWishlist.js";
-import { addToCart, updateCartCounter } from "./cartStorage.js";
+import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
@@ -168,38 +168,37 @@ function bindAdminActions() {
   } 
 
 // Add to Cart functionality
-  function bindAddToCart() {
-    var addToCartButtons = document.querySelectorAll(
-      ".product-card__btn--primary"
-    );
-    for ( var k = 0; k < addToCartButtons.length; k++ ) {
-      addToCartButtons[ k ].addEventListener( "click", function () {
-        var id = this.getAttribute( "data-id" );
-             var product = allRecipes.find((item) => item.id === id);
-      if (product) {
-        addToCart(product);         
-        updateCartCounter();        
-        window.location.href = "/customer/cart.html";  
+function bindAddToCart() {
+  var addToCartButtons = document.querySelectorAll(
+    ".product-card__btn--primary"
+  );
+  for ( var k = 0; k < addToCartButtons.length; k++ ) {
+    addToCartButtons[ k ].addEventListener( "click", function () {
+      var productId = this.getAttribute( "data-id" );
+      if (productId) {
+        addToCart(productId);
+        updateCartCounter();
+        window.location.href = "/customer/cart.html";
       }
-      } );
+    } );
+  }
+}
+
+
+async function fetchProductsWithoutCategory() {
+  const querySnapshot = await getDocs(collection(db, "products"));
+  const productsWithoutCategory = [];
+
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    if (!data.category) {
+      productsWithoutCategory.push({ id: doc.id, ...data });
     }
-  }
+  });
 
-
-  async function fetchProductsWithoutCategory() {
-    const querySnapshot = await getDocs(collection(db, "products"));
-    const productsWithoutCategory = [];
-
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      if (!data.category) {
-        productsWithoutCategory.push({ id: doc.id, ...data });
-      }
-    });
-
-    console.log(
-      "Products with missing/undefined category:",
-      productsWithoutCategory
-    );
-  }
-  // fetchProductsWithoutCategory();
+  console.log(
+    "Products with missing/undefined category:",
+    productsWithoutCategory
+  );
+}
+// fetchProductsWithoutCategory();

@@ -5,10 +5,7 @@ import {
   firebaseRemoveFromWishlist,
 } from "./firebaseWishlist.js";
 
-import {
-  addToCart,
-  updateCartCounter,
-} from "./cartStorage.js";
+import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 export function createProductCard(recipe, isAdmin = false) {
   const card = document.createElement("article");
@@ -65,9 +62,9 @@ export function createProductCard(recipe, isAdmin = false) {
     });
 
     const addToCartBtn = card.querySelector(".product-card__btn--primary");
-    addToCartBtn.addEventListener("click", () => {
-      addToCart(recipe);
-      updateCartCounter();
+    addToCartBtn.addEventListener("click", async() => {
+      await updateCartCounter();
+      await addToCart( recipe );
     });
   }
 
