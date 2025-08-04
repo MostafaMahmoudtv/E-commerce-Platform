@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <div id="header" style="margin-bottom: 50px;"></div>
+  
+  <div class="dashboard">
+    <aside class="dashboard__sidebar" id="sidebar">
+      <button class="dashboard__toggle" id="sidebarToggle">
+        <i class="fas fa-chevron-left dashboard__toggle-arrow" id="arrowIcon"></i>
+      </button>
+
+      <div class="dashboard__sidebar-header">
+        <div class="dashboard__sidebar-logo">
+          <span class="dashboard__sidebar-logo-icon"><i class="fas fa-user-shield"></i></span>
+          <span class="dashboard__sidebar-logo-text">Admin Panel</span>
+        </div>
+      </div>
+      
+      <nav class="dashboard__sidebar-menu">
+        <a href="#" class="dashboard__sidebar-link dashboard__sidebar-link--active" data-section="dashboard">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-tachometer-alt"></i></span>
+          <span class="dashboard__sidebar-text">Dashboard</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link" data-section="products">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-box-open"></i></span>
+          <span class="dashboard__sidebar-text">Products</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link" data-section="categories">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-tags"></i></span>
+          <span class="dashboard__sidebar-text">Categories</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link" data-section="orders">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-shopping-cart"></i></span>
+          <span class="dashboard__sidebar-text">Orders</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link" data-section="customers">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-users"></i></span>
+          <span class="dashboard__sidebar-text">Customers</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard__content" id="mainContent">
+      <!-- Dashboard Overview Section -->
+      <section class="dashboard__section dashboard-section" data-section-content="dashboard">
+        <h2 class="dashboard__section-title"><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+        
+        <div class="dashboard__stats-container">
+          <div class="dashboard__stat-card">
+            <div class="dashboard__stat-icon"><i class="fas fa-box-open"></i></div>
+            <div class="dashboard__stat-info">
+              <h3>Total Products</h3>
+              <p class="dashboard__stat-value" id="totalProducts">0</p>
+            </div>
+          </div>
+          
+          <div class="dashboard__stat-card">
+            <div class="dashboard__stat-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="dashboard__stat-info">
+              <h3>Pending Orders</h3>
+              <p class="dashboard__stat-value" id="pendingOrders">0</p>
+            </div>
+          </div>
+          
+          <div class="dashboard__stat-card">
+            <div class="dashboard__stat-icon"><i class="fas fa-users"></i></div>
+            <div class="dashboard__stat-info">
+              <h3>Active Customers</h3>
+              <p class="dashboard__stat-value" id="activeCustomers">0</p>
+            </div>
+          </div>
+          
+          <div class="dashboard__stat-card">
+            <div class="dashboard__stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="dashboard__stat-info">
+              <h3>Today's Revenue</h3>
+              <p class="dashboard__stat-value" id="todaysRevenue">$0.00</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dashboard__recent-orders">
+          <h3 class="dashboard__section-subtitle"><i class="fas fa-clock"></i> Recent Orders</h3>
+          <div class="dashboard__table-container">
+            <table class="dashboard__table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTable">
+                <tr>
+                  <td colspan="6" class="dashboard__empty-state">Loading recent orders...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Management Section -->
+      <section class="dashboard__section dashboard-section" data-section-content="products" style="display:none;">
+        <div class="dashboard__section-header">
+          <h2 class="dashboard__section-title"><i class="fas fa-box-open"></i> Product Management</h2>
+          <button class="dashboard__action-btn dashboard__action-btn--primary" id="addProductBtn">
+            <i class="fas fa-plus"></i> Add Product
+          </button>
+        </div>
+        
+        <div class="dashboard__filters">
+          <div class="dashboard__filters-left">
+            <input type="text" class="dashboard__filters-search" placeholder="Search products...">
+            <select class="dashboard__filter" id="productCategoryFilter">
+              <option value="all">All Categories</option>
+              <!-- Categories will be populated via JS -->
+            </select>
+          </div>
+          <div class="dashboard__filters-right">
+            <select class="dashboard__filter" id="productStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+              <option value="archived">Archived</option>
+            </select>
+            <button class="dashboard__filter-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+          </div>
+        </div>
+        
+        <div class="dashboard__table-container">
+          <table class="dashboard__table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <tr>
+                <td colspan="7" class="dashboard__loading-state">
+                  <div class="dashboard__loading-spinner"></div>
+                  <p>Loading products...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Product Form Modal (hidden by default) -->
+        <div class="dashboard__modal" id="productModal">
+          <div class="dashboard__modal-content">
+            <div class="dashboard__modal-header">
+              <h3 id="productModalTitle">Add New Product</h3>
+              <button class="dashboard__modal-close">&times;</button>
+            </div>
+            <form id="productForm" class="dashboard__modal-form">
+              <input type="hidden" id="productId">
+              
+              <div class="dashboard__form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" required>
+                <div class="dashboard__form-error" id="productNameError"></div>
+              </div>
+              
+              <div class="dashboard__form-group">
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" rows="3"></textarea>
+              </div>
+              
+              <div class="dashboard__form-row">
+                <div class="dashboard__form-group">
+                  <label for="productPrice">Price ($)</label>
+                  <input type="number" id="productPrice" min="0" step="0.01" required>
+                  <div class="dashboard__form-error" id="productPriceError"></div>
+                </div>
+                
+                <div class="dashboard__form-group">
+                  <label for="productStock">Stock Quantity</label>
+                  <input type="number" id="productStock" min="0" required>
+                  <div class="dashboard__form-error" id="productStockError"></div>
+                </div>
+              </div>
+              
+              <div class="dashboard__form-row">
+                <div class="dashboard__form-group">
+                  <label for="productCategory">Category</label>
+                  <select id="productCategory" required>
+                    <!-- Categories will be populated via JS -->
+                  </select>
+                  <div class="dashboard__form-error" id="productCategoryError"></div>
+                </div>
+                
+                <div class="dashboard__form-group">
+                  <label for="productStatus">Status</label>
+                  <select id="productStatus" required>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="dashboard__form-group">
+                <label for="productImage">Product Image</label>
+                <input type="file" id="productImage" accept="image/*">
+                <div class="dashboard__image-preview" id="productImagePreview"></div>
+              </div>
+              
+              <div class="dashboard__modal-footer">
+                <button type="button" class="dashboard__btn dashboard__btn--secondary dashboard__modal-close">Cancel</button>
+                <button type="submit" class="dashboard__btn dashboard__btn--primary">Save Product</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Management Section -->
+      <section class="dashboard__section dashboard-section" data-section-content="categories" style="display:none;">
+        <div class="dashboard__section-header">
+          <h2 class="dashboard__section-title"><i class="fas fa-tags"></i> Category Management</h2>
+          <button class="dashboard__action-btn dashboard__action-btn--primary" id="addCategoryBtn">
+            <i class="fas fa-plus"></i> Add Category
+          </button>
+        </div>
+        
+        <div class="dashboard__table-container">
+          <table class="dashboard__table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Product Count</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTable">
+              <tr>
+                <td colspan="5" class="dashboard__loading-state">
+                  <div class="dashboard__loading-spinner"></div>
+                  <p>Loading categories...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Category Form Modal (hidden by default) -->
+        <div class="dashboard__modal" id="categoryModal">
+          <div class="dashboard__modal-content">
+            <div class="dashboard__modal-header">
+              <h3 id="categoryModalTitle">Add New Category</h3>
+              <button class="dashboard__modal-close">&times;</button>
+            </div>
+            <form id="categoryForm" class="dashboard__modal-form">
+              <input type="hidden" id="categoryId">
+              
+              <div class="dashboard__form-group">
+                <label for="categoryName">Category Name</label>
+                <input type="text" id="categoryName" required>
+                <div class="dashboard__form-error" id="categoryNameError"></div>
+              </div>
+              
+              <div class="dashboard__form-group">
+                <label for="categoryDescription">Description</label>
+                <textarea id="categoryDescription" rows="3"></textarea>
+              </div>
+              
+              <div class="dashboard__form-group">
+                <label for="categoryStatus">Status</label>
+                <select id="categoryStatus" required>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+              
+              <div class="dashboard__form-group">
+                <label for="categoryImage">Category Image</label>
+                <input type="file" id="categoryImage" accept="image/*">
+                <div class="dashboard__image-preview" id="categoryImagePreview"></div>
+              </div>
+              
+              <div class="dashboard__modal-footer">
+                <button type="button" class="dashboard__btn dashboard__btn--secondary dashboard__modal-close">Cancel</button>
+                <button type="submit" class="dashboard__btn dashboard__btn--primary">Save Category</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Management Section -->
+      <section class="dashboard__section dashboard-section" data-section-content="orders" style="display:none;">
+        <h2 class="dashboard__section-title"><i class="fas fa-shopping-cart"></i> Order Management</h2>
+        
+        <div class="dashboard__filters">
+          <div class="dashboard__filters-left">
+            <input type="text" class="dashboard__filters-search" placeholder="Search orders...">
+            <select class="dashboard__filter" id="orderStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="dashboard__filters-right">
+            <input type="date" class="dashboard__filter" id="orderDateFilter">
+            <button class="dashboard__filter-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+          </div>
+        </div>
+        
+        <div class="dashboard__table-container">
+          <table class="dashboard__table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr>
+                <td colspan="7" class="dashboard__loading-state">
+                  <div class="dashboard__loading-spinner"></div>
+                  <p>Loading orders...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Order Details Modal (hidden by default) -->
+        <div class="dashboard__modal dashboard__modal--large" id="orderModal">
+          <div class="dashboard__modal-content">
+            <div class="dashboard__modal-header">
+              <h3>Order Details - #<span id="orderId"></span></h3>
+              <button class="dashboard__modal-close">&times;</button>
+            </div>
+            
+            <div class="dashboard__order-details">
+              <div class="dashboard__order-info">
+                <div class="dashboard__order-customer">
+                  <h4>Customer Information</h4>
+                  <p><strong>Name:</strong> <span id="orderCustomerName"></span></p>
+                  <p><strong>Email:</strong> <span id="orderCustomerEmail"></span></p>
+                  <p><strong>Phone:</strong> <span id="orderCustomerPhone"></span></p>
+                </div>
+                
+                <div class="dashboard__order-shipping">
+                  <h4>Shipping Address</h4>
+                  <p id="orderShippingAddress"></p>
+                </div>
+                
+                <div class="dashboard__order-payment">
+                  <h4>Payment Method</h4>
+                  <p id="orderPaymentMethod"></p>
+                  <p id="orderPaymentStatus"></p>
+                </div>
+              </div>
+              
+              <div class="dashboard__order-items">
+                <h4>Order Items</h4>
+                <table class="dashboard__table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Price</th>
+                      <th>Qty</th>
+                      <th>Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orderItemsTable">
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3"><strong>Subtotal</strong></td>
+                      <td id="orderSubtotal">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td colspan="3"><strong>Shipping</strong></td>
+                      <td id="orderShipping">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td colspan="3"><strong>Tax</strong></td>
+                      <td id="orderTax">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td colspan="3"><strong>Total</strong></td>
+                      <td id="orderTotal">$0.00</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              
+              <div class="dashboard__order-actions">
+                <h4>Order Actions</h4>
+                <div class="dashboard__order-status">
+                  <label for="orderStatusSelect">Update Status:</label>
+                  <select id="orderStatusSelect">
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                  <button id="updateOrderStatusBtn" class="dashboard__btn dashboard__btn--primary">Update</button>
+                </div>
+                
+                <div class="dashboard__order-notes">
+                  <label for="orderAdminNotes">Admin Notes:</label>
+                  <textarea id="orderAdminNotes" rows="3"></textarea>
+                  <button id="saveOrderNotesBtn" class="dashboard__btn dashboard__btn--secondary">Save Notes</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard__modal-footer">
+              <button class="dashboard__btn dashboard__btn--secondary dashboard__modal-close">Close</button>
+              <button id="printOrderBtn" class="dashboard__btn dashboard__btn--primary">
+                <i class="fas fa-print"></i> Print Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customers Management Section -->
+      <section class="dashboard__section dashboard-section" data-section-content="customers" style="display:none;">
+        <h2 class="dashboard__section-title"><i class="fas fa-users"></i> Customer Management</h2>
+        
+        <div class="dashboard__filters">
+          <div class="dashboard__filters-left">
+            <input type="text" class="dashboard__filters-search" placeholder="Search customers...">
+            <select class="dashboard__filter" id="customerStatusFilter">
+              <option value="all">All Customers</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="dashboard__filters-right">
+            <button class="dashboard__filter-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+          </div>
+        </div>
+        
+        <div class="dashboard__table-container">
+          <table class="dashboard__table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Last Order</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customersTable">
+              <tr>
+                <td colspan="7" class="dashboard__loading-state">
+                  <div class="dashboard__loading-spinner"></div>
+                  <p>Loading customers...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Customer Details Modal (hidden by default) -->
+        <div class="dashboard__modal" id="customerModal">
+          <div class="dashboard__modal-content">
+            <div class="dashboard__modal-header">
+              <h3>Customer Details</h3>
+              <button class="dashboard__modal-close">&times;</button>
+            </div>
+            
+            <div class="dashboard__customer-details">
+              <div class="dashboard__customer-info">
+                <div class="dashboard__customer-avatar">
+                  <img id="customerAvatar" src="/assets/default-avatar.jpg" alt="Customer Avatar">
+                </div>
+                <div class="dashboard__customer-data">
+                  <h4 id="customerName"></h4>
+                  <p><strong>Email:</strong> <span id="customerEmail"></span></p>
+                  <p><strong>Phone:</strong> <span id="customerPhone"></span></p>
+                  <p><strong>Member Since:</strong> <span id="customerJoinDate"></span></p>
+                  <p><strong>Status:</strong> <span id="customerStatus"></span></p>
+                </div>
+              </div>
+              
+              <div class="dashboard__customer-stats">
+                <div class="dashboard__stat-card">
+                  <h5>Total Orders</h5>
+                  <p id="customerTotalOrders">0</p>
+                </div>
+                <div class="dashboard__stat-card">
+                  <h5>Total Spent</h5>
+                  <p id="customerTotalSpent">$0.00</p>
+                </div>
+                <div class="dashboard__stat-card">
+                  <h5>Last Order</h5>
+                  <p id="customerLastOrder">-</p>
+                </div>
+              </div>
+              
+              <div class="dashboard__customer-addresses">
+                <h4>Addresses</h4>
+                <div class="dashboard__address-list" id="customerAddresses">
+                  <!-- Addresses will be populated via JS -->
+                </div>
+              </div>
+              
+              <div class="dashboard__customer-notes">
+                <h4>Admin Notes</h4>
+                <textarea id="customerAdminNotes" rows="3"></textarea>
+                <button id="saveCustomerNotesBtn" class="dashboard__btn dashboard__btn--primary">Save Notes</button>
+              </div>
+            </div>
+            
+            <div class="dashboard__modal-footer">
+              <button class="dashboard__btn dashboard__btn--secondary dashboard__modal-close">Close</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/admin-dashboard.js"></script> 
+
+</body>
+</body>
+</html>
