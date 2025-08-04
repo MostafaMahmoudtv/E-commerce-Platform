@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="header" style="margin-bottom: 50px;"></div>
+  
+  <div class="dashboard">
+    <aside class="dashboard__sidebar" id="sidebar">
+      <button class="dashboard__toggle" id="sidebarToggle">
+        <i class="fas fa-chevron-left dashboard__toggle-arrow" id="arrowIcon"></i>
+      </button>
+
+      <div class="dashboard__sidebar-header">
+        <div class="dashboard__sidebar-logo">
+          <span class="dashboard__sidebar-logo-icon"><i class="fas fa-utensils"></i></span>
+          <span class="dashboard__sidebar-logo-text">FoodDash</span>
+        </div>
+      </div>
+      
+      <nav class="dashboard__sidebar-menu">
+        <a href="#" class="dashboard__sidebar-link dashboard__sidebar-link--active">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-box-open"></i></span>
+          <span class="dashboard__sidebar-text">Products</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-shopping-cart"></i></span>
+          <span class="dashboard__sidebar-text">Orders</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-users"></i></span>
+          <span class="dashboard__sidebar-text">Customers</span>
+        </a>
+        <a href="#" class="dashboard__sidebar-link">
+          <span class="dashboard__sidebar-icon"><i class="fas fa-cog"></i></span>
+          <span class="dashboard__sidebar-text">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard__content" id="mainContent">
+      <div class="dashboard__section">
+        <h2 class="dashboard__section-title"><i class="fas fa-utensils"></i> Food Products</h2>
+   
+        <div class="dashboard__filters">
+          <div class="dashboard__filters-left">          
+            <input type="text" class="dashboard__filters-search" placeholder="Search recipes...">
+          </div>
+          <div class="dashboard__filters-right">          
+            <select class="dashboard__filter item-count">
+              <option value="5">5 Items</option>
+              <option value="10">10 Items</option>
+              <option value="15">15 Items</option>
+              <option value="all">All Items</option>
+            </select>
+            <select class="dashboard__filter category-filter">
+              <option value="all">All Categories</option>
+              <option value="pizza">Pizza</option>
+              <option value="pasta">Pasta</option>
+              <option value="salad">Salad</option>
+              <option value="beef">Beef</option>
+              <option value="chicken">Chicken</option>
+              <option value="dessert">Dessert</option>
+            </select>
+            <button class="dashboard__filter-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+          </div>
+        </div>
+
+        <div class="dashboard__table-container">
+          <table class="dashboard__table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productList">
+              <tr class="dashboard__loading-state">
+                <td colspan="7">
+                  <div class="dashboard__loading-spinner"></div>
+                  <p>Loading products...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dashboard__grid-container">
+        <div class="dashboard__section">
+          <h3 class="dashboard__section-title"><i class="fas fa-calculator"></i> Order Summary</h3>
+          
+          <div class="dashboard__selected-items">
+            <div class="dashboard__selected-items-header">
+              <span>Item</span>
+              <span>Qty</span>
+              <span>Price</span>
+            </div>
+            <div id="selectedItemsList">
+              <div class="dashboard__empty-state">No items selected</div>
+            </div>
+          </div>
+
+          <div class="dashboard__promo-section">
+            <input type="text" id="promoCode" class="dashboard__promo-input" placeholder="Enter promo code">
+            <button id="applyPromo" class="dashboard__promo-btn">Apply</button>
+          </div>
+
+          <div class="dashboard__summary">
+            <div class="dashboard__summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            <div class="dashboard__summary-row">
+              <span>Delivery:</span>
+              <span id="deliveryCost">$0.00</span>
+            </div>
+            <div class="dashboard__summary-row dashboard__summary-row--discount">
+              <span>Discount (30%):</span>
+              <span id="discountAmount">-$0.00</span>
+            </div>
+            <div class="dashboard__summary-row dashboard__summary-row--total">
+              <span>Total:</span>
+              <span id="totalBudget">$0.00</span>
+            </div>
+          </div>
+
+          <button class="dashboard__checkout-btn" id="checkoutBtn" disabled>
+            <i class="fas fa-shopping-cart"></i> Proceed to Checkout ($<span id="checkoutTotal">0.00</span>)
+          </button>
+        </div>
+
+        <div class="dashboard__section">
+          <h3 class="dashboard__section-title"><i class="fas fa-map-marker-alt"></i> Delivery Location</h3>
+          <div id="deliveryMap" class="dashboard__map"></div>
+          <div class="dashboard__delivery-info">
+            <p>Delivery fee based on distance from ITI Beni Suef:</p>
+            <ul>
+              <li>0-5 km: $5.00</li>
+              <li>5-10 km: $8.00</li>
+              <li>10-20 km: $12.00</li>
+              <li>20+ km: $15.00</li>
+            </ul>
+            <div class="dashboard__delivery-estimate">
+              <span>Estimated delivery time:</span>
+              <span id="deliveryTime">30-45 mins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
