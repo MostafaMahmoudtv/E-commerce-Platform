@@ -8,6 +8,7 @@ import {
   collection,
   getDocs,
   addDoc,
+  setDoc,
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 // Firebase config
@@ -112,4 +113,4 @@ function deleteAllProducts() {
 
 // Call it ONCE (remove or comment it after running!)
 // deleteAllProducts();
-export { deleteDoc, db, collection, getDocs, addDoc, getDoc, doc, updateDoc };
+export { deleteDoc, db, collection, getDocs, addDoc, getDoc, doc, updateDoc,setDoc };

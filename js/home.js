@@ -4,13 +4,15 @@ import { renderPagination } from "./pagination.js";
 import { startSpinner, stopSpinner } from "./spinner.js";
 import { db, collection, getDocs } from "./firebase-config.js";
 import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { updateWishlistCounter } from "./firebaseWishlist.js";
+import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "chicken"; // default
+var currentType = "dessert"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-var isAdmin = true;
+var isAdmin = false;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
@@ -20,10 +22,10 @@ var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Pizza", "Pasta", "Salad", "Beef", "Chicken", "Dessert"];
+var categories = ["Dessert"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
 
 // Render category filters dynamically
-function renderCategoryFilters() {
+async function renderCategoryFilters() {
   for (var category of categories) {
     var label = document.createElement("label");
     label.innerHTML = `
@@ -108,9 +110,9 @@ function displayPage(page) {
     stopSpinner();
     
     if (isAdmin) {
-      bindAdminActions(recipe.id);
+      bindAdminActions(); //recipe.id
     }else {
-      bindAddToCart(recipe.id);
+      bindAddToCart();//recipe.id
     }
 
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
@@ -129,7 +131,8 @@ function displayPage(page) {
 }
 
 // Initialize filters and fetch data
-renderCategoryFilters();
+await renderCategoryFilters();
+updateWishlistCounter();
 getData( currentType );
 
 function bindAdminActions() {
@@ -165,15 +168,37 @@ function bindAdminActions() {
   } 
 
 // Add to Cart functionality
-  function bindAddToCart() {
-    var addToCartButtons = document.querySelectorAll(
-      ".product-card__btn--primary"
-    );
-    for ( var k = 0; k < addToCartButtons.length; k++ ) {
-      addToCartButtons[ k ].addEventListener( "click", function () {
-        var id = this.getAttribute( "data-id" );
-        alert( "Added to cart: " + id );
-        // TODO: Implement cart logic here
-      } );
-    }
+function bindAddToCart() {
+  var addToCartButtons = document.querySelectorAll(
+    ".product-card__btn--primary"
+  );
+  for ( var k = 0; k < addToCartButtons.length; k++ ) {
+    addToCartButtons[ k ].addEventListener( "click", function () {
+      var productId = this.getAttribute( "data-id" );
+      if (productId) {
+        addToCart(productId);
+        updateCartCounter();
+        window.location.href = "/customer/cart.html";
+      }
+    } );
   }
+}
+
+
+async function fetchProductsWithoutCategory() {
+  const querySnapshot = await getDocs(collection(db, "products"));
+  const productsWithoutCategory = [];
+
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    if (!data.category) {
+      productsWithoutCategory.push({ id: doc.id, ...data });
+    }
+  });
+
+  console.log(
+    "Products with missing/undefined category:",
+    productsWithoutCategory
+  );
+}
+// fetchProductsWithoutCategory();
