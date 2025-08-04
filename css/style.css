@@ -12,27 +12,19 @@
   --color-warning-hover: #e0a800;
   --color-danger: #dc3545;
   --color-danger-hover: #c82333;
+  --success-color: #28a745;
+  --info-color: #17a2b8;
   --radius: 16px;
   --spinner-border: 5px solid #c8e6c9;
   --spinner-top-color: #66bb6a;
-    --primary-color: #4a6bff;
-  --primary-dark: #3a56d4;
-  --secondary-color: #6c757d;
-  --success-color: #28a745;
-  --danger-color: #dc3545;
-  --warning-color: #ffc107;
-  --info-color: #17a2b8;
-  --light-color: #f8f9fa;
-  --dark-color: #343a40;
-  --white: #ffffff;
-  --gray-light: #e9ecef;
-  --gray: #adb5bd;
+  /*fjjfohf*/
+  --gray-light: #dee3e9;
+  --gray: #6e98c2;
   --gray-dark: #495057;
   --sidebar-width: 250px;
   --sidebar-collapsed-width: 80px;
   --transition-speed: 0.3s;
 }
-
 
 /* start Global  */
 * {
@@ -969,10 +961,6 @@ html {
     font-size: 0.75rem;
   }
 }
-
-
-
-
 /* // Admin Daschboard  */
 /* Add this to the end of your existing style.css file */
 
@@ -984,7 +972,7 @@ html {
 
 .dashboard__sidebar {
   width: var(--sidebar-width);
-  background-color: var(--white);
+  background-color: var(--color-bg);
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
   transition: width var(--transition-speed) ease;
   position: relative;
@@ -1002,7 +990,7 @@ html {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: var(--white);
+  background-color: var(--color-bg);
   border: 2px solid var(--gray-light);
   cursor: pointer;
   display: flex;
@@ -1013,9 +1001,9 @@ html {
 }
 
 .dashboard__toggle:hover {
-  background-color: var(--primary-color);
-  color: var(--white);
-  border-color: var(--primary-color);
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
 }
 
 .dashboard__toggle-arrow {
@@ -1042,7 +1030,7 @@ html {
 
 .dashboard__sidebar-logo-icon {
   font-size: 1.5rem;
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 .dashboard__sidebar-logo-text {
@@ -1073,22 +1061,22 @@ html {
 
 .dashboard__sidebar-link:hover {
   background-color: rgba(74, 107, 255, 0.1);
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 .dashboard__sidebar-link--active {
   background-color: rgba(74, 107, 255, 0.1);
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 .dashboard__sidebar-link--active::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
   height: 100%;
   width: 4px;
-  background-color: var(--primary-color);
+  background-color: var(--color-primary);
 }
 
 .dashboard__sidebar-icon {
@@ -1119,7 +1107,7 @@ html {
 
 /* Dashboard Sections */
 .dashboard__section {
-  background-color: var(--white);
+  background-color: var(--color-bg);
   border-radius: 8px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
   padding: 20px;
@@ -1129,27 +1117,27 @@ html {
 .dashboard__section-title {
   font-size: 1.5rem;
   margin-bottom: 20px;
-  color: var(--dark-color);
+  color: var(--color-dark);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .dashboard__section-title i {
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 .dashboard__section-subtitle {
   font-size: 1.2rem;
   margin: 20px 0 15px;
-  color: var(--dark-color);
+  color: var(--color-dark);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .dashboard__section-subtitle i {
-  color: var(--secondary-color);
+  color: var(--color-muted);
 }
 
 .dashboard__section-header {
@@ -1168,7 +1156,7 @@ html {
 }
 
 .dashboard__stat-card {
-  background-color: var(--white);
+  background-color: var(--color-bg);
   border-radius: 8px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
   padding: 20px;
@@ -1191,7 +1179,7 @@ html {
   justify-content: center;
   margin-right: 15px;
   font-size: 1.5rem;
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 .dashboard__stat-info h3 {
@@ -1204,7 +1192,7 @@ html {
 .dashboard__stat-value {
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--dark-color);
+  color: var(--color-dark);
 }
 
 /* Tables */
@@ -1216,15 +1204,15 @@ html {
 .dashboard__table {
   width: 100%;
   border-collapse: collapse;
-  background-color: var(--white);
+  background-color: var(--color-bg);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
 }
 
 .dashboard__table th {
-  background-color: var(--primary-color);
-  color: var(--white);
+  background-color: var(--color-primary);
+  color: var(--color-bg);
   padding: 12px 15px;
   text-align: left;
   font-weight: 500;
@@ -1261,12 +1249,12 @@ html {
 
 .dashboard__status-badge--warning {
   background-color: rgba(255, 193, 7, 0.1);
-  color: var(--warning-color);
+  color: var(--color-warning);
 }
 
 .dashboard__status-badge--danger {
   background-color: rgba(220, 53, 69, 0.1);
-  color: var(--danger-color);
+  color: var(--color-danger);
 }
 
 .dashboard__status-badge--info {
@@ -1276,7 +1264,7 @@ html {
 
 .dashboard__status-badge--primary {
   background-color: rgba(74, 107, 255, 0.1);
-  color: var(--primary-color);
+  color: var(--color-primary);
 }
 
 /* Action Buttons */
@@ -1297,12 +1285,12 @@ html {
 }
 
 .dashboard__action-btn--primary {
-  background-color: var(--primary-color);
-  color: var(--white);
+  background-color: var(--color-primary);
+  color: var(--color-bg);
 }
 
 .dashboard__action-btn--primary:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--color-primary-hover);
 }
 
 .dashboard__action-btn--secondary {
@@ -1312,12 +1300,12 @@ html {
 
 .dashboard__action-btn--secondary:hover {
   background-color: var(--gray);
-  color: var(--white);
+  color: var(--color-bg);
 }
 
 .dashboard__action-btn--danger {
-  background-color: var(--danger-color);
-  color: var(--white);
+  background-color: var(--color-danger);
+  color: var(--color-bg);
 }
 
 .dashboard__action-btn--danger:hover {
@@ -1326,7 +1314,7 @@ html {
 
 .dashboard__action-btn--success {
   background-color: var(--success-color);
-  color: var(--white);
+  color: var(--color-bg);
 }
 
 .dashboard__action-btn--success:hover {
@@ -1360,7 +1348,7 @@ html {
 }
 
 .dashboard__filters-search:focus {
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
   outline: none;
   box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
 }
@@ -1369,13 +1357,13 @@ html {
   padding: 8px 15px;
   border: 1px solid var(--gray-light);
   border-radius: 5px;
-  background-color: var(--white);
+  background-color: var(--color-bg);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .dashboard__filter:focus {
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
   outline: none;
   box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
 }
@@ -1395,7 +1383,7 @@ html {
 
 .dashboard__filter-btn:hover {
   background-color: var(--gray);
-  color: var(--white);
+  color: var(--color-bg);
 }
 
 /* Loading States */
@@ -1408,7 +1396,7 @@ html {
   width: 40px;
   height: 40px;
   border: 4px solid rgba(74, 107, 255, 0.1);
-  border-top-color: var(--primary-color);
+  border-top-color: var(--color-primary);
   border-radius: 50%;
   margin: 0 auto 15px;
   animation: spin 1s linear infinite;
@@ -1453,7 +1441,7 @@ html {
 }
 
 .dashboard__modal-content {
-  background-color: var(--white);
+  background-color: var(--color-bg);
   border-radius: 8px;
   width: 100%;
   max-width: 600px;
@@ -1478,7 +1466,7 @@ html {
 
 .dashboard__modal-header h3 {
   font-size: 1.3rem;
-  color: var(--dark-color);
+  color: var(--color-dark);
 }
 
 .dashboard__modal-close {
@@ -1491,7 +1479,7 @@ html {
 }
 
 .dashboard__modal-close:hover {
-  color: var(--danger-color);
+  color: var(--color-danger);
 }
 
 .dashboard__modal-form {
@@ -1523,7 +1511,7 @@ html {
 .dashboard__form-group input:focus,
 .dashboard__form-group textarea:focus,
 .dashboard__form-group select:focus {
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
   outline: none;
   box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.2);
 }
@@ -1534,7 +1522,7 @@ html {
 }
 
 .dashboard__form-error {
-  color: var(--danger-color);
+  color: var(--color-danger);
   font-size: 0.8rem;
   margin-top: 5px;
   display: none;
@@ -1585,12 +1573,12 @@ html {
 }
 
 .dashboard__btn--primary {
-  background-color: var(--primary-color);
-  color: var(--white);
+  background-color: var(--color-primary);
+  color: var(--color-bg);
 }
 
 .dashboard__btn--primary:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--color-primary-hover);
 }
 
 .dashboard__btn--secondary {
@@ -1600,7 +1588,7 @@ html {
 
 .dashboard__btn--secondary:hover {
   background-color: var(--gray);
-  color: var(--white);
+  color: var(--color-bg);
 }
 
 /* Order Details */
@@ -1619,7 +1607,7 @@ html {
 .dashboard__order-customer,
 .dashboard__order-shipping,
 .dashboard__order-payment {
-  background-color: var(--light-color);
+  background-color: var(--color-light);
   padding: 15px;
   border-radius: 5px;
 }
@@ -1628,17 +1616,17 @@ html {
 .dashboard__order-shipping h4,
 .dashboard__order-payment h4 {
   margin-bottom: 10px;
-  color: var(--dark-color);
+  color: var(--color-dark);
 }
 
 .dashboard__order-items {
-  background-color: var(--light-color);
+  background-color: var(--color-light);
   padding: 15px;
   border-radius: 5px;
 }
 
 .dashboard__order-actions {
-  background-color: var(--light-color);
+  background-color: var(--color-light);
   padding: 15px;
   border-radius: 5px;
 }
@@ -1701,7 +1689,7 @@ html {
 .dashboard__customer-data h4 {
   font-size: 1.2rem;
   margin-bottom: 10px;
-  color: var(--dark-color);
+  color: var(--color-dark);
 }
 
 .dashboard__customer-stats {
@@ -1738,7 +1726,7 @@ html {
 }
 
 .dashboard__address-item {
-  background-color: var(--light-color);
+  background-color: var(--color-light);
   padding: 15px;
   border-radius: 5px;
 }
@@ -1771,28 +1759,28 @@ html {
     bottom: 0;
     z-index: 1000;
   }
-  
+
   .dashboard__sidebar.collapsed {
     width: 0;
     overflow: hidden;
   }
-  
+
   .dashboard__content {
     margin-left: 0;
   }
-  
+
   .dashboard__sidebar.collapsed + .dashboard__content {
     margin-left: 0;
   }
-  
+
   .dashboard__stats-container {
     grid-template-columns: 1fr;
   }
-  
+
   .dashboard__order-info {
     grid-template-columns: 1fr;
   }
-  
+
   .dashboard__customer-info {
     flex-direction: column;
     text-align: center;
