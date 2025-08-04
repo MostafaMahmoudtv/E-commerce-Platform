@@ -12,7 +12,7 @@ var currentPage = 1;
 var currentType = "dessert"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-var isAdmin = false;
+var isAdmin = true;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
