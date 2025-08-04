@@ -97,7 +97,7 @@ function displayPage(page) {
   setTimeout(() => {
     grid.innerHTML = ""; // Clear old content
     grid.classList.remove( "fade-out" ); // Reset opacity for new content
-    
+
     var start = (page - 1) * recipesPerPage;
     var end = start + recipesPerPage;
     var recipes = allRecipes.slice(start, end);
@@ -108,7 +108,7 @@ function displayPage(page) {
     }
     // Stop spinner after content is loaded
     stopSpinner();
-    
+
     if (isAdmin) {
       bindAdminActions(); //recipe.id
     }else {
@@ -117,7 +117,7 @@ function displayPage(page) {
 
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
     if ( totalPages <= 1 ) return;
-    
+
     renderPagination(
       "paginationContainer",
       totalPages,
@@ -142,48 +142,52 @@ function bindAdminActions() {
     for ( var i = 0; i < deleteButtons.length; i++ ) {
       deleteButtons[ i ].addEventListener( "click", function () {
         var id = this.getAttribute( "data-id" );
-        
-        // Delete the product using Firebase SDK
-        var docRef = doc(db, "products", id);
-        deleteDoc(docRef)
-          .then(function () {
-            alert("Deleted successfully");
-            getData(currentType); // refresh data
-          })
-          .catch(function (error) {
-            alert("Delete failed: " + error.message);
-          });
+
+      // Delete the product using Firebase SDK
+      var docRef = doc(db, "products", id);
+      deleteDoc(docRef)
+        .then(function () {
+          alert("Deleted successfully");
+          getData(currentType); // refresh data
+        })
+        .catch(function (error) {
+          alert("Delete failed: " + error.message);
+        });
       } );
-    }
+  }
 
     var updateButtons = document.querySelectorAll(
       ".product-card__btn--update"
     );
     for ( var j = 0; j < updateButtons.length; j++ ) {
       updateButtons[ j ].addEventListener( "click", function () {
-        var id = this.getAttribute("data-id");
-        window.location.href = `../admin/updateProduct.html?id=${id}`;
+      var id = this.getAttribute("data-id");
+      window.location.href = `../admin/updateProduct.html?id=${id}`;
       } );
-    }
-  } 
+  }
+}
 
 // Add to Cart functionality
 function bindAddToCart() {
   var addToCartButtons = document.querySelectorAll(
     ".product-card__btn--primary"
   );
-  for ( var k = 0; k < addToCartButtons.length; k++ ) {
-    addToCartButtons[ k ].addEventListener( "click", function () {
-      var productId = this.getAttribute( "data-id" );
-      if (productId) {
-        addToCart(productId);
-        updateCartCounter();
-        window.location.href = "/customer/cart.html";
-      }
-    } );
+  for (var k = 0; k < addToCartButtons.length; k++) {
+    addToCartButtons[k].addEventListener("click", async function () {
+      const product = {
+        id: this.getAttribute("data-id"),
+        name: this.getAttribute("data-name"),
+        price: parseFloat(this.getAttribute("data-price")),
+        image: this.getAttribute("data-image"),
+      };
+
+      await addToCart(product);
+      await updateCartCounter();
+
+      window.location.href = "/customer/cart.html";
+    });
   }
 }
-
 
 async function fetchProductsWithoutCategory() {
   const querySnapshot = await getDocs(collection(db, "products"));
