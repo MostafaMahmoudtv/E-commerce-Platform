@@ -68,7 +68,7 @@ window.addEventListener("DOMContentLoaded", async() => {
       await removeFromCart(product.id);
       updateCartCounter();
       const remaining = cartContainer.querySelectorAll(".cart__item").length;
-      if (remaining) {
+      if (!remaining) {
         cartTitle.textContent = "Your cart is empty";
         fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
       }
