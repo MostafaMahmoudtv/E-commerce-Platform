@@ -80,11 +80,17 @@ window.addEventListener("DOMContentLoaded", async() => {
 
   function updateOrderTotal() {
     let total = 0;
-    cartItems.forEach((item) => {
-      const price = parseFloat(item.price);
-      const qty = item.quantity || 1;
-      total += price * qty;
+
+    const allItems = document.querySelectorAll(".cart__item");
+
+    allItems.forEach((item) => {
+      const price = parseFloat(
+        item.querySelector(".price").textContent.replace(/[^\d.]/g, "")
+      );
+      const quantity = parseInt(item.querySelector(".qty").textContent);
+      total += price * quantity;
     });
+
     orderTotalEl.textContent = `LE ${total.toFixed(2)}`;
   }
 
