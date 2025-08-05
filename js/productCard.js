@@ -31,7 +31,7 @@ export function createProductCard(recipe, isAdmin = false) {
         isAdmin
           ? `<button class="product-card__btn product-card__btn--update" data-id="${productId}">🖉 Update</button>
              <button class="product-card__btn product-card__btn--delete" data-id="${productId}">🗑️ Delete</button>`
-          : `<button class="product-card__btn product-card__btn--primary" data-id="${productId}">
+          : `<button class="product-card__btn product-card__btn--primary" data-id="${productId}"  data-image="${recipe.image_url}" data-name="${recipe.title}" data-price="${recipe.price}">
               <img src="/assets/cart-icon.png" alt="Cart Icon" class="product-card__btn-icon"/>
               Add to Cart
             </button>`

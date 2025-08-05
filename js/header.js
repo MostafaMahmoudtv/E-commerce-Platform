@@ -30,14 +30,22 @@ import { updateCartCounter } from "./firebaseCart.js";
     },
   ];
 
-  const userRole = localStorage.getItem("role"); // 'user' or 'admin'
+  // Try to get either "user" or "admin" from localStorage
+  let currentUser =
+    JSON.parse(localStorage.getItem("user")) ||
+    JSON.parse(localStorage.getItem("admin"));
+  if (currentUser && currentUser.roles) {
+    console.log("Role is:", currentUser.roles); // "user" or "admin"
+  } else {
+    console.log("No user is logged in or role not found.");
+  }
 
   const navList = document.querySelector(".header__nav-list");
   if (navList) {
     navList.innerHTML = "";
 
     for (const item of navItems) {
-      if (!item.roles || item.roles.includes(userRole)) {
+      if (!item.roles || item.roles.includes(currentUser)) {
         const li = document.createElement("li");
         li.className = "header__nav-item";
 
