@@ -9,7 +9,7 @@ import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "dessert"; // default
+var currentType = "beef"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 let storedUser = JSON.parse(localStorage.getItem("user"));
@@ -23,7 +23,7 @@ var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Dessert"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
+var categories = ["Beef", "Dessert", "Pizza", "Pasta", "Salad", "Chicken"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
 
 // Render category filters dynamically
 async function renderCategoryFilters() {
