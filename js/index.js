@@ -32,7 +32,7 @@ const teamMembers = [
   {
     name: "Montaser Ismail",
     role: "Full Stack Developer",
-    img: "https://i.pravatar.cc/150?img=1",
+    img: "../assets/user.jpg",
   },
   {
     name: "Sarah Ali",
