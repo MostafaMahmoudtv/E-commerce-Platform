@@ -18,7 +18,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
     return;
   }
-
+  
   cartContainer.innerHTML = "";
 
   cartItems.forEach((product) => {
@@ -29,8 +29,8 @@ window.addEventListener("DOMContentLoaded", async () => {
     card.classList.add("cart__item");
 
     card.innerHTML = `
-      <img src="${product.image}" alt="${product.title}" />
-      <div class="product__name">${product.title}</div>
+      <img src="${product.image}" alt="product image" />
+      <div class="product__name">${product.name}</div>
       <div class="price">Unit Price: ${basePrice} LE</div>
       <div class="total">Total: <span class="total-price">${(
         basePrice * quantity
