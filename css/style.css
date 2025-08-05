@@ -195,7 +195,7 @@ a {
 
 .my__products img {
   width: 130px;
-  height: auto;
+  height: 100%;
   border-radius: 6px 0 0 6px;
 }
 .product__name {
@@ -458,11 +458,11 @@ a {
 
 /* Update */
 .product-card__btn--update {
-  background-color: var(--color-warning);
+  margin-right: 10px;
 }
 
 .product-card__btn--update:hover {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-warning);
 }
 
 /*  Delete */
