@@ -12,7 +12,7 @@ var currentPage = 1;
 var currentType = "beef"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-let storedUser = JSON.parse(localStorage.getItem("user"));
+let storedUser = JSON.parse(localStorage.getItem("admin"));
 let isAdmin = storedUser.isAdmin === true;
 
 // DOM Elements

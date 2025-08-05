@@ -41,7 +41,7 @@ function storeUserInfo(event) {
     isAdmin: false
   };
 
-  localStorage.setItem("user", JSON.stringify(user));
+  localStorage.setItem("user", JSON.stringify(adminUser));
   alert("Registration successful!");
   window.location.href = "customer/home.html";
 }
