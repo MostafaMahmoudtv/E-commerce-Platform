@@ -1,12 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-    
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITI E-Commerce 🛍️</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">ITI E-Commerce 🛍️</div>
+      <div class="nav-buttons">
+        <a href="/login.html" class="btn">Login</a>
+        <a href="/register.html" class="btn">Register</a>
+      </div>
+    </nav>
+
+    <!-- Hero Slider Section -->
+    <section class="hero-slider">
+      <div class="slider-container">
+        <div class="slide active">Welcome to ITI E-Commerce 🛍️</div>
+        <div class="slide">Shop Smart. Live Better.</div>
+        <div class="slide">Best Deals Await You!</div>
+      </div>
+      <div class="slider-buttons">
+        <button id="prev">❮</button>
+        <button id="next">❯</button>
+      </div>
+    </section>
+
+    <!-- Team Members Section -->
+    <section class="team" id="team">
+      <h2>Meet Our Team</h2>
+      <div class="team-container" id="teamContainer">
+        <!-- Members will be rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Wireframe Section -->
+    <section class="wireframe">
+      <h2>Project Wireframe</h2>
+      <img
+        src="https://via.placeholder.com/900x500?text=Project+Wireframe"
+        alt="Wireframe Preview"
+        class="wireframe-img"
+      />
+    </section>
+
+    <script src="js/index.js"></script>
+  </body>
 </html>
