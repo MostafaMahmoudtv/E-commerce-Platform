@@ -58,3 +58,14 @@ slider.addEventListener('mouseenter', () => clearInterval(interval));
 slider.addEventListener('mouseleave', () => {
   interval = setInterval(nextSlide, 5000);
 });
+// adds 
+const sliderTrack = document.querySelector(".slider-track");
+let index = 0;
+
+setInterval(() => {
+  index++;
+  const totalAds = sliderTrack.children.length;
+  if (index >= totalAds) index = 0;
+
+  sliderTrack.style.transform = `translateX(-${index * 100}%)`;
+}, 3000);

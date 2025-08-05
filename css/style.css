@@ -725,29 +725,50 @@ html {
 }
 
 /* === Ads Section === */
+/* CSS */
 .main__ads {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background: var(--color-light);
-  border: 1px solid var(--color-border);
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
 }
 
 .main__ads-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  color: var(--color-dark);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #444;
 }
 
-.main__ads-content .ad-item {
-  padding: 0.75rem;
-  background: var(--color-background);
-  border: 1px dashed var(--color-border);
-  border-radius: 6px;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--color-text);
+.main__ads-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.ad-item {
+  flex: 0 0 100%;
+  padding: 5px;
+}
+
+.ad-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.ad-item img:hover {
+  transform: scale(1.05);
+}
+
 /* TODO: no need to use laib */
 @media (max-width: 768px) {
   .main {
@@ -755,9 +776,7 @@ html {
     padding: 0 15px;
   }
   .product-count-info {
-    font-size: 15px;
-    margin-left: -200px;
-    top: 470px;
+  display: none;
   }
 
   .main__filters {
@@ -768,7 +787,7 @@ html {
   .main__products {
     margin: auto;
   }
-  .promo__content {
+  .promo__content { 
     flex-direction: column;
     text-align: center;
     gap: 15px;
@@ -839,32 +858,8 @@ html {
   gap: 1.5rem;
 }
 
-/* Left Section: Language Selector */
-.footer__language {
-  flex: 1 1 24px;
-  padding: 20px;
-  text-align: left;
-}
 
-.footer__label {
-  font-weight: 600;
-  display: block;
-  margin-bottom: 0.4rem;
-}
-
-.footer__select {
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-  border: none;
-  background-color: var(--color-light, #f9f9f9);
-  color: var(--color-dark, #222);
-  font-family: inherit;
-  cursor: pointer;
-  width: 100%;
-  max-width: 200px;
-}
-
-/* Right Section: Icons + Contact Us */
+/* Section: Icons + Contact Us */
 .footer__icons {
   flex: 1 1 240px;
   margin-left: 0;
