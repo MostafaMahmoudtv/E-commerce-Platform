@@ -2,11 +2,14 @@
 import { createProductCard } from "./productCard.js";
 import { renderPagination } from "./pagination.js";
 import { startSpinner, stopSpinner } from "./spinner.js";
-
+import { db, collection, getDocs } from "./firebase-config.js";
+import {deleteDoc, doc} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { updateWishlistCounter } from "./firebaseWishlist.js";
+import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "pizza"; // default
+var currentType = "dessert"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 let storedUser = JSON.parse(localStorage.getItem("user"));
@@ -14,14 +17,16 @@ let isAdmin = storedUser.isAdmin === true;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
+var fetchedCountEl = document.getElementById("fetchedCount");
+var totalCountEl = document.getElementById("totalCount");
 var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Pizza", "Pasta", "Salad", "Beef"];
+var categories = ["Dessert"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
 
 // Render category filters dynamically
-function renderCategoryFilters() {
+async function renderCategoryFilters() {
   for (var category of categories) {
     var label = document.createElement("label");
     label.innerHTML = `
@@ -42,46 +47,43 @@ function applyFilters() {
     categoryFilters.querySelectorAll("input:checked")
   ).map((input) => input.value);
 
-  currentType = selectedCategories.length ? selectedCategories.join(",") : "pizza";
+  currentType = selectedCategories.length ? selectedCategories : ["pizza"];
 
   // Trigger fetch with combined logic
   getData(currentType);
 }
 
 // Fetch recipe data via XMLHttpRequest
-function getData(type, query = "") {
+function getData(category) {
   grid.innerHTML = "";
   allRecipes = [];
 
   startSpinner();
 
-  // check input query length
-  var searchTerm = query.length >= 2 ? query : type;
+  var colRef = collection(db, "products");
 
-  var xhr = new XMLHttpRequest();
-  xhr.open(
-    "GET",
-    `https://forkify-api.herokuapp.com/api/v2/recipes?search=${searchTerm}`
-  );
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      var response = JSON.parse(xhr.responseText);
-      allRecipes = response.data.recipes;
+  getDocs(colRef)
+    .then(function (snapshot) {
+      var total=0
+      snapshot.forEach(function (doc) {
+        var data = doc.data();
+        if (category.includes(data.category.toLowerCase())) {
+          data.id = doc.id;
+          allRecipes.push(data);
+        }
+        total++;
+      });
+
+      fetchedCountEl.textContent = allRecipes.length;
+      totalCountEl.textContent = total;
       currentPage = 1;
 
       displayPage(currentPage);
-    } else {
+    }).catch(function () {
       document.getElementById("paginationContainer").innerHTML = "";
       grid.innerHTML = "<p class='error'>Error loading recipes.</p>";
       stopSpinner();
-    }
-  };
-  xhr.onerror = function () {
-    document.getElementById("paginationContainer").innerHTML = "";
-    grid.innerHTML = "<p class='error'>Request failed.</p>";
-    stopSpinner();
-  };
-  xhr.send();
+    });
 }
 
 // Display paginated recipe cards
@@ -96,7 +98,7 @@ function displayPage(page) {
   setTimeout(() => {
     grid.innerHTML = ""; // Clear old content
     grid.classList.remove( "fade-out" ); // Reset opacity for new content
-    
+
     var start = (page - 1) * recipesPerPage;
     var end = start + recipesPerPage;
     var recipes = allRecipes.slice(start, end);
@@ -108,9 +110,15 @@ function displayPage(page) {
     // Stop spinner after content is loaded
     stopSpinner();
 
+    if (isAdmin) {
+      bindAdminActions(); //recipe.id
+    }else {
+      bindAddToCart();//recipe.id
+    }
+
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
     if ( totalPages <= 1 ) return;
-    
+
     renderPagination(
       "paginationContainer",
       totalPages,
@@ -124,5 +132,78 @@ function displayPage(page) {
 }
 
 // Initialize filters and fetch data
-renderCategoryFilters();
-getData(currentType);
+await renderCategoryFilters();
+updateWishlistCounter();
+getData( currentType );
+
+function bindAdminActions() {
+    var deleteButtons = document.querySelectorAll(
+      ".product-card__btn--delete"
+    );
+    for ( var i = 0; i < deleteButtons.length; i++ ) {
+      deleteButtons[ i ].addEventListener( "click", function () {
+        var id = this.getAttribute( "data-id" );
+
+      // Delete the product using Firebase SDK
+      var docRef = doc(db, "products", id);
+      deleteDoc(docRef)
+        .then(function () {
+          alert("Deleted successfully");
+          getData(currentType); // refresh data
+        })
+        .catch(function (error) {
+          alert("Delete failed: " + error.message);
+        });
+      } );
+  }
+
+    var updateButtons = document.querySelectorAll(
+      ".product-card__btn--update"
+    );
+    for ( var j = 0; j < updateButtons.length; j++ ) {
+      updateButtons[ j ].addEventListener( "click", function () {
+      var id = this.getAttribute("data-id");
+      window.location.href = `../admin/updateProduct.html?id=${id}`;
+      } );
+  }
+}
+
+// Add to Cart functionality
+function bindAddToCart() {
+  var addToCartButtons = document.querySelectorAll(
+    ".product-card__btn--primary"
+  );
+  for (var k = 0; k < addToCartButtons.length; k++) {
+    addToCartButtons[k].addEventListener("click", async function () {
+      const product = {
+        id: this.getAttribute("data-id"),
+        name: this.getAttribute("data-name"),
+        price: parseFloat(this.getAttribute("data-price")),
+        image: this.getAttribute("data-image"),
+      };
+
+      await addToCart(product);
+      await updateCartCounter();
+
+      window.location.href = "/customer/cart.html";
+    });
+  }
+}
+
+async function fetchProductsWithoutCategory() {
+  const querySnapshot = await getDocs(collection(db, "products"));
+  const productsWithoutCategory = [];
+
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    if (!data.category) {
+      productsWithoutCategory.push({ id: doc.id, ...data });
+    }
+  });
+
+  console.log(
+    "Products with missing/undefined category:",
+    productsWithoutCategory
+  );
+}
+// fetchProductsWithoutCategory();

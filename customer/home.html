@@ -13,18 +13,32 @@
   <body>
     <div id="header"></div>
     <div class="container">
-      <section class="promo">
-        <div class="promo__content">
-          <div class="promo__info">
-            <h2 class="promo__title">Exclusive Summer Sale!</h2>
-            <p class="promo__description">
-              Up to 50% off selected items. Don’t miss out!
-            </p>
-          </div>
-          <div class="promo__cta">
-            <button class="promo__cta-btn">Shop Now</button>
-          </div>
+      <section class="slider" id="slider">
+        <div class="slides">
+          <div
+            class="slide active"
+            style="background-image: url('../assets/1\ \(2\).jpg')"
+          ></div>
+          <div
+            class="slide"
+            style="background-image: url('../assets/2.jpg')"
+          ></div>
+          <div
+            class="slide"
+            style="background-image: url('../assets/3.jpg')"
+          ></div>
+          <div
+            class="slide"
+            style="background-image: url('../assets/4.jpg')"
+          ></div>
         </div>
+
+        <div class="controls">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+
+        <div class="indicators" id="indicators"></div>
       </section>
 
       <main class="main">
@@ -52,15 +66,23 @@
               </div>
             </div>
           </div>
-          <div class="main__ads">
-            <h4 class="main__ads-title">Sponsored Ads</h4>
-            <div class="main__ads-content">
-              <div class="ad-item">Ad 1: Amazing Deals in Beni Suef!</div>
-              <div class="ad-item">Ad 2: Your business here 🚀</div>
-            </div>
-          </div>
+<div class="main__ads">
+  <h4 class="main__ads-title">Sponsored Ads</h4>
+  <div class="main__ads-slider">
+    <div class="slider-track">
+      <div class="ad-item"><img src="../assets/ad1.jpg" alt="Ad 1" /></div>
+      <div class="ad-item"><img src="../assets/ad2.jpg" alt="Ad 2" /></div>
+      <div class="ad-item"><img src="../assets/ad1.jpg" alt="Ad 3" /></div> <!-- تكرار للاختبار -->
+    </div>
+  </div>
+</div>
+
         </div>
         <div id="spinner" class="spinner spinner--hidden"></div>
+        <div id="productCountInfo" class="product-count-info">
+          Showing <span id="fetchedCount">2</span> of
+          <span id="totalCount">353</span> products
+        </div>
         <div class="main__products" id="productGrid"></div>
       </main>
 
@@ -75,6 +97,8 @@
       </div>
     </div>
     <div id="footer"></div>
+    <script src="../js/slider.js"></script>
+
     <script src="/js/layout.js"></script>
     <script type="module" src="../js/home.js"></script>
   </body>

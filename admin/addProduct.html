@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Product</title>
+  </head>
+  <body>
+    <form id="addForm">
+      <input type="text" name="title" placeholder="Title" required />
+      <input type="text" name="image_url" placeholder="Image URL" required />
+      <input type="text" name="publisher" placeholder="Publisher" required />
+      <input type="text" name="category" placeholder="Category" required />
+      <input type="text" name="Price" placeholder="Price" required />
+      <input type="text" name="describtion" placeholder="describtion" required />
+      <button type="submit">Add Product</button>
+    </form>
+
+    <script type="module">
+      import { db } from "../js/firebase-config.js";
+      import {
+        collection,
+        addDoc,
+      } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+      const form = document.getElementById("addForm");
+
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        addDoc(collection(db, "products"), data)
+          .then(() => {alert("Product added"); form.reset();})
+          .catch((err) => alert("Error: " + err.message));
+      };
+    </script>
+  </body>
+</html>
