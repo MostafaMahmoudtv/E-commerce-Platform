@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Register</h2>
+    <form onsubmit="storeUserInfo(event)">
+      <input type="text" name="Username" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required>
+      <input type="tel" name="telphone" placeholder="phone Number" pattern="^\+?[0-9]{10,15}$" required>
+      <input type="password" name="pass" placeholder="Password" required>
+      <input type="password" name="Re-pass" placeholder="Repeat Password" required>
+      <input type="date" name="date" placeholder="Date of Birth (YYYY-MM-DD)">
+      <button type="submit">Register</button>
+    </form>
+    <div class="login-link">
+      Have already an account? <a onclick="showLogin()">Login</a>
+    </div>
+  </div>
+
+  Login Popup
+  <div class="overlay" id="overlay" onclick="closeLogin()"></div>
+
+  <div class="popup" id="loginPopup">
+    <h3>Login</h3>
+    <form onsubmit="checkUser(event)">
+    <input type="text" id="CheckUserEmail" placeholder="Enter your Email">
+    <input type="password" id="CheckUserPass" placeholder="Enter yourPassword">
+    <button type="submit">Login</button>
+    </form>
+  </div>
+
+ 
+<script src="js/register.js"></script>
+
+</body>
+</html>

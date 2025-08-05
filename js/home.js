@@ -12,7 +12,8 @@ var currentPage = 1;
 var currentType = "dessert"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-var isAdmin = true;
+let storedUser = JSON.parse(localStorage.getItem("user"));
+let isAdmin = storedUser.isAdmin === true;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
