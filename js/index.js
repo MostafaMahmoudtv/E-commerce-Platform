@@ -11,9 +11,9 @@ const teamMembers = [
     img: "../assets/profile.jpg",
   },
   {
-    name: "Ahmed Hassan",
-    role: "Backend Developer",
-    img: "https://i.pravatar.cc/150?img=3",
+    name: "Mohamed Tawhid",
+    role: "Teaching Assistant",
+    img: "../assets/Tawhid.jpg",
   },
   {
     name: "Nada Youssef",
