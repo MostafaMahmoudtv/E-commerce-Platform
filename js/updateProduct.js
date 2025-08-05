@@ -15,6 +15,7 @@ async function fetchData() {
     document.getElementById("title").value = data.title;
     document.getElementById("category").value = data.category;
     document.getElementById("publisher").value = data.publisher;
+    document.getElementById("price").value = data.price;
   }
 }
 
@@ -26,6 +27,7 @@ form.addEventListener("submit", async function (e) {
     title: document.getElementById("title").value,
     category: document.getElementById("category").value,
     publisher: document.getElementById("publisher").value,
+    publisher: document.getElementById("price").value,
   };
   const ref = doc(db, "products", productId);
   await updateDoc(ref, updatedData);
