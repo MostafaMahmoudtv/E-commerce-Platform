@@ -195,7 +195,7 @@ a {
 
 .my__products img {
   width: 130px;
-  height: auto;
+  height: 100%;
   border-radius: 6px 0 0 6px;
 }
 .product__name {
