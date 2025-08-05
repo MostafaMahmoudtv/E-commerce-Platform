@@ -42,7 +42,6 @@ export function createProductCard(recipe, isAdmin = false) {
   if (!isAdmin) {
     const heartIcon = card.querySelector(".Heart__icon");
 
-    // حالة الوِش ليست
     firebaseIsInWishlist(productId).then((exists) => {
       heartIcon.classList.toggle("fa-heart", exists);
       heartIcon.classList.toggle("fa-heart-o", !exists);
