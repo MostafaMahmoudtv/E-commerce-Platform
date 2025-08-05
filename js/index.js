@@ -6,7 +6,7 @@ const teamMembers = [
     img: "../assets/user.jpg",
   },
   {
-    name: "Mostafa mahmoud",
+    name: "Mostafa Mahmoud",
     role: "Frontend Developer",
     img: "../assets/profile.jpg",
   },
