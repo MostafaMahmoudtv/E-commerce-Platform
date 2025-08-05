@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ITI E-Commerce 🛍️</title>
     <link rel="stylesheet" href="css/style.css" />
@@ -11,8 +11,8 @@
     <nav class="navbar">
       <div class="logo">ITI E-Commerce 🛍️</div>
       <div class="nav-buttons">
-        <a href="/login.html" class="btn">Login</a>
-        <a href="/register.html" class="btn">Register</a>
+        <a href="./register.html" class="btn">Login</a>
+        <a href="./register.html" class="btn">Register</a>
       </div>
     </nav>
 
@@ -40,11 +40,18 @@
     <!-- Wireframe Section -->
     <section class="wireframe">
       <h2>Project Wireframe</h2>
-      <img
-        src="https://via.placeholder.com/900x500?text=Project+Wireframe"
-        alt="Wireframe Preview"
-        class="wireframe-img"
-      />
+      <div class="wireframe-slider">
+        <button class="prev">&#10094;</button>
+
+        <img
+          src="./assets/Wire1.bmp"
+          alt="Wireframe 1"
+          class="wireframe-img"
+          id="wireframe-image"
+        />
+
+        <button class="next">&#10095;</button>
+      </div>
     </section>
 
     <script src="js/index.js"></script>
