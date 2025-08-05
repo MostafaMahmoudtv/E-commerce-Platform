@@ -1,32 +1,3 @@
-// Hero Slider Logic
-const slides = document.querySelectorAll(".slide");
-const nextBtn = document.getElementById("next");
-const prevBtn = document.getElementById("prev");
-
-let currentSlide = 0;
-
-function showSlide(index) {
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === index);
-  });
-}
-
-nextBtn.addEventListener("click", () => {
-  currentSlide = (currentSlide + 1) % slides.length;
-  showSlide(currentSlide);
-});
-
-prevBtn.addEventListener("click", () => {
-  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-  showSlide(currentSlide);
-});
-
-// Auto slide every 5s
-setInterval(() => {
-  currentSlide = (currentSlide + 1) % slides.length;
-  showSlide(currentSlide);
-}, 5000);
-
 // Team Members Data
 const teamMembers = [
   {
@@ -35,9 +6,9 @@ const teamMembers = [
     img: "../assets/user.jpg",
   },
   {
-    name: "Sarah Ali",
+    name: "Mostafa mahmoud",
     role: "Frontend Developer",
-    img: "https://i.pravatar.cc/150?img=2",
+    img: "../assets/profile.jpg",
   },
   {
     name: "Ahmed Hassan",
@@ -70,7 +41,7 @@ var wireframeImages = [
   "../assets/wireframe2.bmp",
   "../assets/wire3.bmp",
   "../assets/wire4.bmp",
-  "../assets/wire5.bmp"
+  "../assets/wire5.bmp",
 ];
 
 var currentSlide1 = 0;
