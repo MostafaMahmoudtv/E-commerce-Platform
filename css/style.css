@@ -1759,31 +1759,170 @@ html {
   margin-bottom: 10px;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* ==================== */
+/* RESPONSIVE MEDIA QUERIES */
+/* ==================== */
+
+/* Variables for breakpoints */
+:root {
+  --screen-xs: 480px;
+  --screen-sm: 768px;
+  --screen-md: 992px;
+  --screen-lg: 1200px;
+}
+
+/* Mobile First Approach (default styles are for mobile) */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .dashboard__stats-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .dashboard__content {
+    padding: 30px;
+  }
+
+  .dashboard__section {
+    padding: 25px;
+  }
+
+  .dashboard__stats-container {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .dashboard__filters {
+    flex-direction: row;
+  }
+
+  .dashboard__filters-left,
+  .dashboard__filters-right {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .dashboard__content {
+    padding: 40px;
+  }
+
+  .dashboard__stats-container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .dashboard__content {
+    padding: 50px;
+  }
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 767px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
   .dashboard__sidebar {
+    width: 100%;
     position: fixed;
-    left: 0;
-    top: 0;
     bottom: 0;
+    top: auto;
+    height: var(--sidebar-mobile-height);
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
     z-index: 1000;
   }
 
   .dashboard__sidebar.collapsed {
-    width: 0;
-    overflow: hidden;
+    width: 100%;
+  }
+
+  .dashboard__sidebar-header {
+    display: none;
+  }
+
+  .dashboard__sidebar-menu {
+    display: flex;
+    padding: 0;
+    justify-content: space-around;
+  }
+
+  .dashboard__sidebar-link {
+    flex-direction: column;
+    padding: 10px 5px;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .dashboard__sidebar-link--active::before {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 4px;
+    width: 100%;
+  }
+
+  .dashboard__sidebar-icon {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+
+  .dashboard__sidebar-text {
+    margin-left: 0;
+    font-size: 0.7rem;
+  }
+
+  .dashboard__toggle {
+    display: none;
   }
 
   .dashboard__content {
-    margin-left: 0;
+    margin-bottom: var(--sidebar-mobile-height);
+    padding: 15px;
   }
 
-  .dashboard__sidebar.collapsed + .dashboard__content {
-    margin-left: 0;
+  .dashboard__section {
+    padding: 15px;
+  }
+
+  .dashboard__section-title {
+    font-size: 1.2rem;
   }
 
   .dashboard__stats-container {
     grid-template-columns: 1fr;
+  }
+
+  .dashboard__stat-card {
+    padding: 15px;
+  }
+
+  .dashboard__filters {
+    flex-direction: column;
+  }
+
+  .dashboard__filters-left,
+  .dashboard__filters-right {
+    width: 100%;
+  }
+
+  .dashboard__filters-search {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .dashboard__form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dashboard__modal-content {
+    width: 95%;
   }
 
   .dashboard__order-info {
@@ -1793,5 +1932,60 @@ html {
   .dashboard__customer-info {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 991px) {
+  .dashboard__sidebar {
+    width: 80px;
+  }
+
+  .dashboard__sidebar.collapsed {
+    width: 80px;
+  }
+
+  .dashboard__sidebar-logo-text,
+  .dashboard__sidebar-text {
+    display: none;
+  }
+
+  .dashboard__sidebar-header {
+    justify-content: center;
+    padding: 15px 10px;
+  }
+
+  .dashboard__sidebar-logo {
+    justify-content: center;
+  }
+
+  .dashboard__content {
+    margin-left: 80px;
+  }
+}
+
+/* Special cases for very small screens */
+@media (max-width: 400px) {
+  .dashboard__action-btn span {
+    display: none;
+  }
+
+  .dashboard__action-btn i {
+    margin-right: 0;
+  }
+
+  .dashboard__stat-card {
+    padding: 10px;
+  }
+
+  .dashboard__stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    margin-right: 10px;
+  }
+
+  .dashboard__stat-value {
+    font-size: 1.2rem;
   }
 }
