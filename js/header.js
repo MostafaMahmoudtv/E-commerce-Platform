@@ -45,7 +45,7 @@ import { updateCartCounter } from "./firebaseCart.js";
     navList.innerHTML = "";
     
     for (const item of navItems) {
-      if (!item.role || item.role.includes(currentUser.role)) {
+      if (!item.role || item.role.includes(currentUser?.role)) {
         const li = document.createElement("li");
         li.className = "header__nav-item";
 

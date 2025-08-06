@@ -1,3 +1,4 @@
+import {showMessage} from "./message"
 // Initialize users array if it doesn't exist
 if (!localStorage.getItem('users')) {
   localStorage.setItem('users', JSON.stringify([]));
@@ -35,11 +36,12 @@ function storeUserInfo(event) {
 
   // Basic validation
   if (password !== confirmPassword) {
-    alert("Passwords do not match! Please try again");
+    showMessage("Passwords do not match! Please try again","error");
     return;
   }
 
   const newUser = {
+    userId: generateUserId(),
     userName,
     email,
     phoneNumber,
@@ -49,13 +51,17 @@ function storeUserInfo(event) {
     isAdmin: false,
     registrationDate: new Date().toISOString()
   };
-
+  
+  function generateUserId() {
+    // Example: user_1691438123456_ab12
+    return "user_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4);
+  }
   // Get all users
   const users = JSON.parse(localStorage.getItem('users'));
 
   // Check if email already exists
   if (users.some(user => user.email === email)) {
-    alert("Email already registered!");
+    showMessage("Email already registered!", "error");
     return;
   }
 
@@ -66,7 +72,7 @@ function storeUserInfo(event) {
   // Set current user session
   localStorage.setItem('currentUser', JSON.stringify(newUser));
 
-  alert("Registration successful!");
+  showMessage("Registration successful!", "success");
   window.location.href = "customer/home.html";
 }
 
@@ -89,7 +95,7 @@ function checkUser( event ) {
   }
 
   if ( !savedUser ) {
-    alert( "No user found. Please register first." );
+    showMessage("No user found. Please register first.", "error");
     return;
   }
 
@@ -98,7 +104,7 @@ function checkUser( event ) {
     const user = users.find( u => u.email === emailInput && u.password === passInput );
     if ( user ) {
       localStorage.setItem( 'currentUser', JSON.stringify( user ) );
-      alert( "User login successful!" );
+      showMessage("User login successful!","sucsses");
       window.location.href = "customer/home.html";
     } else {
       window.location.href = "../index.html";
