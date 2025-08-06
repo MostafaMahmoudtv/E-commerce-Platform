@@ -38,7 +38,7 @@ body {
     135deg,
     #e0f7f4,
     #f7f7f7
-  ); /* أو أي جريديان تحبه */
+  ); 
   color: var(--color-text);
   min-height: 100vh;
   display: flex;
@@ -195,7 +195,7 @@ a {
 
 .my__products img {
   width: 130px;
-  height: auto;
+  height: 100%;
   border-radius: 6px 0 0 6px;
 }
 .product__name {
@@ -458,11 +458,11 @@ a {
 
 /* Update */
 .product-card__btn--update {
-  background-color: var(--color-warning);
+  margin-right: 10px;
 }
 
 .product-card__btn--update:hover {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-warning);
 }
 
 /*  Delete */
@@ -623,6 +623,7 @@ html {
   position: relative;
   display: flex;
   height: auto;
+
   justify-content: flex-start;
   flex-wrap: wrap;
 }
@@ -785,7 +786,9 @@ html {
     margin-bottom: 30px;
   }
   .main__products {
-    margin: auto;
+    display: flex;
+    justify-content: center;
+  
   }
   .promo__content {
     flex-direction: column;
@@ -2012,6 +2015,26 @@ height: 150px;
 object-fit: cover;
   border-radius: 50%;
 }
+.reg_login_btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #e0f7f4, #f7f7f7);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  border: 2px solid var(--spinner-top-color);
+  font-size: 1rem;
+transition:transform 0.3s ease ;
+box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
+}
+.reg_login_btn_link{
+color:  var(--color-primary);
+}
+.reg_login_btn:hover{
+  color: white;
+  transform: scale(1.04);
+}
+
 /* Navbar */
 .navbar {
   display: flex;
@@ -2087,6 +2110,8 @@ object-fit: cover;
 .form-container {
   background: linear-gradient(135deg, #f5f5f5, #f9d56e);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin:70px auto;
+
 }
 .form-container h2 {
   text-align: center;
@@ -2102,10 +2127,21 @@ input[type="date"] {
   margin: 8px 0;
   box-sizing: border-box;
 }
+.login_reg{
+  text-align: center;
+  align-items: center;
+  margin: auto;
+  width: 100%;
+}
+.form-container{
+    padding: 2rem;
+    
 
+}
 .form-container button,
 .popup button {
   width: 50%;
+
   padding: 10px;
   display: block;
   /* background-color: #28a745; */
@@ -2179,3 +2215,75 @@ input[type="date"] {
   background: rgba(0, 0, 0, 0.5);
   z-index: 999;
 }
+
+    .form-container {
+      background: linear-gradient(135deg, #ffffff, #fce38a);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-container input[type="text"],
+    .form-container input[type="email"],
+    .form-container input[type="tel"],
+    .form-container input[type="password"],
+    .form-container input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #1f1f1f, var(--color-primary));
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .form-container button:hover {
+      background: linear-gradient(45deg, var(--color-primary-hover), var(--color-primary));
+      text-decoration: underline;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .login-link a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 1.5rem;
+      }
+
+      .form-container h2 {
+        font-size: 1.5rem;
+      }
+
+      .form-container input,
+      .form-container button {
+        font-size: 0.95rem;
+      }
+    }

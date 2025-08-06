@@ -64,8 +64,8 @@ export function createProductCard(recipe, isAdmin = false) {
     addToCartBtn.addEventListener("click", async() => {
       await updateCartCounter();
       await addToCart( recipe );
+      console.log(recipe)
     });
   }
-
   return card;
 }
