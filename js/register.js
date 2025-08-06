@@ -71,40 +71,40 @@ function storeUserInfo(event) {
 }
 
 // User login
-function checkUser(event) {
+function checkUser( event ) {
   event.preventDefault();
 
-  const emailInput = document.getElementById("CheckUserEmail").value.trim();
-  const passInput = document.getElementById("CheckUserPass").value.trim();
+  const emailInput = document.getElementById( "CheckUserEmail" ).value.trim();
+  const passInput = document.getElementById( "CheckUserPass" ).value.trim();
 
-  const users = JSON.parse(localStorage.getItem('users'));
+  const users = JSON.parse( localStorage.getItem( 'users' ) );
 
   // Check admin login
-  const admin = users.find(user => user.isAdmin && user.email === emailInput);
-  if (admin && admin.password === passInput) {
-    localStorage.setItem('currentUser', JSON.stringify(admin));
-    alert("Admin login successful!");
+  const admin = users.find( user => user.isAdmin && user.email === emailInput );
+  if ( admin && admin.password === passInput ) {
+    localStorage.setItem( 'currentUser', JSON.stringify( admin ) );
+
     window.location.href = "customer/home.html";
     return;
   }
 
-  if (!savedUser) {
-    alert("No user found. Please register first.");
+  if ( !savedUser ) {
+    alert( "No user found. Please register first." );
     return;
   }
 
-  if (savedUser.email == emailInput && savedUser.Password == passInput) {
-  // Check regular user login
-  const user = users.find(u => u.email === emailInput && u.password === passInput);
-  if (user) {
-    localStorage.setItem('currentUser', JSON.stringify(user));
-    alert("User login successful!");
-    window.location.href = "customer/home.html";
-  } else {
-    window.location.href = "../index.html";
+  if ( savedUser.email == emailInput && savedUser.Password == passInput ) {
+    // Check regular user login
+    const user = users.find( u => u.email === emailInput && u.password === passInput );
+    if ( user ) {
+      localStorage.setItem( 'currentUser', JSON.stringify( user ) );
+      alert( "User login successful!" );
+      window.location.href = "customer/home.html";
+    } else {
+      window.location.href = "../index.html";
+    }
   }
 }
-
 // Login popup functions (unchanged)
 function showLogin() {
   document.getElementById("loginPopup").style.display = "block";
