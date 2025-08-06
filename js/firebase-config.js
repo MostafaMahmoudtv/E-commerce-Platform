@@ -73,6 +73,7 @@ function fetchAndSaveCategory(category) {
           category: category.toLowerCase(),
           price: (Math.random() * 50 + 10).toFixed(2),
           describtion: "No description available",
+          stock:10
         };
 
         addDoc(colRef, product)
