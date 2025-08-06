@@ -1,53 +1,105 @@
-// Predefined admin registration (optional)
-let adminUser = {
+// Initialize users array if it doesn't exist
+if (!localStorage.getItem('users')) {
+  localStorage.setItem('users', JSON.stringify([]));
+}
+
+// Predefined admin user
+const adminUser = {
   userName: "Fares",
   email: "fares@gmail.com",
   phoneNumber: "0102456895",
-  Password: "123@admin",
-  lRePassword: "123@admin",
-  DateBirth: "7/1/2018",
-  roles: "admin",
+  password: "123@admin",
+  dateOfBirth: "7/1/2018",
+  role: "admin",
   isAdmin: true
 };
 
-localStorage.setItem("admin", JSON.stringify(adminUser));
+// Add admin user if not already exists
+const users = JSON.parse(localStorage.getItem('users'));
+if (!users.some(user => user.isAdmin)) {
+  users.push(adminUser);
+  localStorage.setItem('users', JSON.stringify(users));
+}
 
-
-// Called on register form submit
+// Register new user
 function storeUserInfo(event) {
   event.preventDefault();
 
-  let form = event.target;
-  let userName = form.Username.value;
-  let email = form.email.value;
-  let phoneNumber = form.telphone.value;
-  let Password = form.pass.value;
-  let RePassword = form["Re-pass"].value;
-  let DateBirth = form.date.value;
+  const form = event.target;
+  const userName = form.Username.value.trim();
+  const email = form.email.value.trim();
+  const phoneNumber = form.telphone.value.trim();
+  const password = form.pass.value;
+  const confirmPassword = form['Re-pass'].value;
+  const dateOfBirth = form.date.value;
 
-  if (Password !== RePassword) {
+  // Basic validation
+  if (password !== confirmPassword) {
     alert("Passwords do not match! Please try again");
     return;
   }
 
-  let user = {
+  const newUser = {
     userName,
     email,
     phoneNumber,
-    Password,
-    lRePassword: RePassword,
-    DateBirth,
-    roles: "user",
-    isAdmin: false
+    password,
+    dateOfBirth,
+    role: "user",
+    isAdmin: false,
+    registrationDate: new Date().toISOString()
   };
 
-  localStorage.setItem("user", JSON.stringify(adminUser));
+  // Get all users
+  const users = JSON.parse(localStorage.getItem('users'));
+
+  // Check if email already exists
+  if (users.some(user => user.email === email)) {
+    alert("Email already registered!");
+    return;
+  }
+
+  // Add new user
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  
+  // Set current user session
+  localStorage.setItem('currentUser', JSON.stringify(newUser));
+
   alert("Registration successful!");
   window.location.href = "customer/home.html";
 }
 
+// User login
+function checkUser(event) {
+  event.preventDefault();
 
-// Called when login popup link is clicked
+  const emailInput = document.getElementById("CheckUserEmail").value.trim();
+  const passInput = document.getElementById("CheckUserPass").value.trim();
+
+  const users = JSON.parse(localStorage.getItem('users'));
+
+  // Check admin login
+  const admin = users.find(user => user.isAdmin && user.email === emailInput);
+  if (admin && admin.password === passInput) {
+    localStorage.setItem('currentUser', JSON.stringify(admin));
+    alert("Admin login successful!");
+    window.location.href = "customer/home.html";
+    return;
+  }
+
+  // Check regular user login
+  const user = users.find(u => u.email === emailInput && u.password === passInput);
+  if (user) {
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    alert("User login successful!");
+    window.location.href = "customer/home.html";
+  } else {
+    alert("Incorrect email or password.");
+  }
+}
+
+// Login popup functions (unchanged)
 function showLogin() {
   document.getElementById("loginPopup").style.display = "block";
   document.getElementById("overlay").style.display = "block";
@@ -56,35 +108,4 @@ function showLogin() {
 function closeLogin() {
   document.getElementById("loginPopup").style.display = "none";
   document.getElementById("overlay").style.display = "none";
-}
-
-
-// Called on login form submit
-function checkUser(event) {
-  event.preventDefault();
-
-  let emailInput = document.getElementById("CheckUserEmail").value.trim();
-  let passInput = document.getElementById("CheckUserPass").value.trim();
-
-  let savedUser = JSON.parse(localStorage.getItem("user"));
-  let adminUser = JSON.parse(localStorage.getItem("admin"));
-
-  if (adminUser && emailInput == adminUser.email && passInput == adminUser.Password) {
-    localStorage.setItem("user", JSON.stringify(adminUser));
-    alert("Admin login successful!");
-    window.location.href = "customer/home.html";
-    return;
-  }
-
-  if (!savedUser) {
-    alert("No user found. Please register first.");
-    return;
-  }
-
-  if (savedUser.email == emailInput && savedUser.Password == passInput) {
-    alert("User login successful!");
-    window.location.href = "customer/home.html";
-  } else {
-    alert("Incorrect email or password.");
-  }
 }
