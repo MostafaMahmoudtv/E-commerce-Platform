@@ -16,9 +16,9 @@ const teamMembers = [
     img: "../assets/Tawhid.jpg",
   },
   {
-    name: "Nada Youssef",
+    name: "sherok Mohamed",
     role: "UI/UX Designer",
-    img: "https://i.pravatar.cc/150?img=4",
+    img: "../assets/Sherok.jpg",
   },
 ];
 

@@ -12,8 +12,8 @@ var currentPage = 1;
 var currentType = "beef"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
-let storedUser = JSON.parse(localStorage.getItem("currentUser"));console.log("currentUser", storedUser);
-let isAdmin = storedUser.isAdmin === true;
+let storedUser = JSON.parse(localStorage.getItem("currentUser"));
+let isAdmin = storedUser?.isAdmin === true;
 
 // DOM Elements
 var grid = document.getElementById("productGrid");
