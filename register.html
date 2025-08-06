@@ -19,8 +19,8 @@
     </header>
     <div class="container">
       <div class="login_reg">
-        <p id="message" class="message"></p>
         <div class="form-container">
+      <p id="Resgiter_message" class="message"></p>
           <h2>Register</h2>
           <form onsubmit="storeUserInfo(event)">
             <input
@@ -69,6 +69,7 @@
         <div class="overlay" id="overlay" onclick="closeLogin()"></div>
 
         <div class="popup" id="loginPopup">
+          <p id="message" class="message"></p>
           <h3>Login</h3>
           <form onsubmit="checkUser(event)">
             <input

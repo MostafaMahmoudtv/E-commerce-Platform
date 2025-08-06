@@ -68,7 +68,7 @@ import { updateCartCounter } from "./firebaseCart.js";
   var logoutBtn = document.querySelector(".header__logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
-      localStorage.removeItem("role");
+      localStorage.removeItem("currentUser");
       alert("Logged out!");
       location.reload();
     });

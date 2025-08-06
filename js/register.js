@@ -1,4 +1,3 @@
-import {showMessage} from "./message"
 // Initialize users array if it doesn't exist
 if (!localStorage.getItem('users')) {
   localStorage.setItem('users', JSON.stringify([]));
@@ -36,7 +35,7 @@ function storeUserInfo(event) {
 
   // Basic validation
   if (password !== confirmPassword) {
-    showMessage("Passwords do not match! Please try again","error");
+    showMessage("Passwords do not match! Please try again", "error", "Resgiter_message");
     return;
   }
 
@@ -51,7 +50,7 @@ function storeUserInfo(event) {
     isAdmin: false,
     registrationDate: new Date().toISOString()
   };
-  
+
   function generateUserId() {
     // Example: user_1691438123456_ab12
     return "user_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4);
@@ -60,19 +59,19 @@ function storeUserInfo(event) {
   const users = JSON.parse(localStorage.getItem('users'));
 
   // Check if email already exists
-  if (users.some(user => user.email === email)) {
-    showMessage("Email already registered!", "error");
+  if (users.some((user) => user.email === email)) {
+    showMessage("Email already registered!", "error", "Resgiter_message");
     return;
   }
 
   // Add new user
   users.push(newUser);
   localStorage.setItem('users', JSON.stringify(users));
-  
+
   // Set current user session
   localStorage.setItem('currentUser', JSON.stringify(newUser));
 
-  showMessage("Registration successful!", "success");
+  showMessage("Registration successful!", "success", "Resgiter_message");
   window.location.href = "customer/home.html";
 }
 
@@ -94,17 +93,19 @@ function checkUser( event ) {
     return;
   }
 
+  const savedUser = users.find( ( u) => u.email === emailInput );
+  
   if ( !savedUser ) {
-    showMessage("No user found. Please register first.", "error");
+    showMessage("No user found. Please register first.", "error", "message");
     return;
   }
 
-  if ( savedUser.email == emailInput && savedUser.Password == passInput ) {
+  if (savedUser.email == emailInput && savedUser.password == passInput) {
     // Check regular user login
     const user = users.find( u => u.email === emailInput && u.password === passInput );
     if ( user ) {
       localStorage.setItem( 'currentUser', JSON.stringify( user ) );
-      showMessage("User login successful!","sucsses");
+      showMessage("User login successful!", "success", "message");
       window.location.href = "customer/home.html";
     } else {
       window.location.href = "../index.html";
@@ -120,4 +121,10 @@ function showLogin() {
 function closeLogin() {
   document.getElementById("loginPopup").style.display = "none";
   document.getElementById("overlay").style.display = "none";
+}
+
+function showMessage( text, type, ele ) {
+  const messageEl = document.getElementById(ele);
+  messageEl.textContent = text;
+  messageEl.className = "message " + type;
 }
