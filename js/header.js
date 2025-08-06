@@ -70,7 +70,7 @@ import { updateCartCounter } from "./firebaseCart.js";
     logoutBtn.addEventListener("click", function () {
       localStorage.removeItem("currentUser");
       alert("Logged out!");
-      location.reload();
+      window.location.href = "../register.html";
     });
   }
 })();
