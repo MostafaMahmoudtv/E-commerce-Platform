@@ -82,9 +82,8 @@ function checkUser(event) {
   }
 
   if (savedUser.email == emailInput && savedUser.Password == passInput) {
-    alert("User login successful!");
     window.location.href = "customer/home.html";
   } else {
-    alert("Incorrect email or password.");
+    window.location.href = "../index.html";
   }
 }
