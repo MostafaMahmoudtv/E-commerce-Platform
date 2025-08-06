@@ -29,8 +29,8 @@ window.addEventListener("DOMContentLoaded", async () => {
     card.classList.add("cart__item");
 
     card.innerHTML = `
-      <img src="${product.image}" alt="product image" />
-      <div class="product__name">${product.name}</div>
+      <img src="${product.image_url}" alt="product image" />
+      <div class="product__name">${product.title}</div>
       <div class="price">Unit Price: ${basePrice} LE</div>
       <div class="total">Total: <span class="total-price">${(
         basePrice * quantity

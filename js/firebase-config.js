@@ -21,14 +21,23 @@ import {
 //   appId: "1:216043827911:web:205694d94ce4fa651984e2",
 //   measurementId: "G-61GLJXD5YC",
 // };
+// const firebaseConfig = {
+//   apiKey: "AIzaSyB3DRh_34mRaJMqzsTT6rKOUCfwYr5Vajk",
+//   authDomain: "iti-ecommerceapp-31b65.firebaseapp.com",
+//   projectId: "iti-ecommerceapp-31b65",
+//   storageBucket: "iti-ecommerceapp-31b65.firebasestorage.app",
+//   messagingSenderId: "776409788872",
+//   appId: "1:776409788872:web:4999febeeac8c8d57d10fd",
+//   measurementId: "G-QN3H8XXNDZ",
+// };
 const firebaseConfig = {
-  apiKey: "AIzaSyB3DRh_34mRaJMqzsTT6rKOUCfwYr5Vajk",
-  authDomain: "iti-ecommerceapp-31b65.firebaseapp.com",
-  projectId: "iti-ecommerceapp-31b65",
-  storageBucket: "iti-ecommerceapp-31b65.firebasestorage.app",
-  messagingSenderId: "776409788872",
-  appId: "1:776409788872:web:4999febeeac8c8d57d10fd",
-  measurementId: "G-QN3H8XXNDZ",
+  apiKey: "AIzaSyAJeHcaawXAhHRdDp03yTyLJ1kuJsYaxSY",
+  authDomain: "iti-ecommerce-e5e1f.firebaseapp.com",
+  projectId: "iti-ecommerce-e5e1f",
+  storageBucket: "iti-ecommerce-e5e1f.firebasestorage.app",
+  messagingSenderId: "795677307558",
+  appId: "1:795677307558:web:55062d3c7343ac8e0afa67",
+  measurementId: "G-N32WD3CQBG",
 };
 
 var app = initializeApp(firebaseConfig);
