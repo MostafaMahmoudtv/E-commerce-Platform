@@ -7,20 +7,26 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
     />
-    <title>MealHub Landig page </title>
+    <title>MealHub Landig page</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <!-- Navbar -->
     <header class="header">
       <nav class="header__navbar">
-        <h1 class="header__logo"><a href="./customer/home.html">MealHub </a></h1>
+        <h1 class="header__logo">
+          <a href="./customer/home.html">MealHub </a>
+        </h1>
 
         <div class="header__user">
           <ul class="header__nav-list"></ul>
 
           <div class="header__logout-btn">
-            <button class="reg_login_btn"><a class="reg_login_btn_link" href="./register.html">register | login</a></button>
+            <button class="reg_login_btn">
+              <a class="reg_login_btn_link" href="./register.html"
+                >register | login</a
+              >
+            </button>
           </div>
         </div>
       </nav>
@@ -32,19 +38,19 @@
         <div class="slides">
           <div
             class="slide active"
-            style="background-image: url('../assets/1\ \(2\).jpg')"
+            style="background-image: url('assets/1.jpg')"
           ></div>
           <div
             class="slide"
-            style="background-image: url('../assets/2.jpg')"
+            style="background-image: url('assets/2.jpg')"
           ></div>
           <div
             class="slide"
-            style="background-image: url('../assets/3.jpg')"
+            style="background-image: url('assets/3.jpg')"
           ></div>
           <div
             class="slide"
-            style="background-image: url('../assets/4.jpg')"
+            style="background-image: url('assets/4.jpg')"
           ></div>
         </div>
 
@@ -55,7 +61,6 @@
 
         <div class="indicators" id="indicators"></div>
       </section>
-
       <!-- Team Members Section -->
       <section class="team" id="team">
         <h2>Meet Our Team</h2>
@@ -82,8 +87,9 @@
       </section>
     </div>
     <div id="footer"></div>
-    <script src="/js/layout.js"></script>
+    <script src="js/slider.js"></script>
 
+    <script src="/js/layout.js"></script>
     <script src="js/index.js"></script>
   </body>
 </html>
