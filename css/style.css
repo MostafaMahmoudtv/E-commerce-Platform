@@ -25,11 +25,11 @@
   --sidebar-collapsed-width: 80px;
   --transition-speed: 0.3s;
   :root {
-  --primary-color: #2563eb; /* Example blue color */
-  --primary-dark: #1d4ed8;
-  --success-color: #10b981;
-  /* Add any other variables you're already using */
-}
+    --primary-color: #2563eb; /* Example blue color */
+    --primary-dark: #1d4ed8;
+    --success-color: #10b981;
+    /* Add any other variables you're already using */
+  }
 }
 
 /* start Global  */
@@ -40,11 +40,7 @@
 }
 body {
   font-family: "Nunito", sans-serif;
-  background: linear-gradient(
-    135deg,
-    #e0f7f4,
-    #f7f7f7
-  ); 
+  background: linear-gradient(135deg, #e0f7f4, #f7f7f7);
   color: var(--color-text);
   min-height: 100vh;
   display: flex;
@@ -794,7 +790,6 @@ html {
   .main__products {
     display: flex;
     justify-content: center;
-  
   }
   .promo__content {
     flex-direction: column;
@@ -1875,15 +1870,15 @@ html {
     grid-template-columns: 1fr;
     text-align: center;
   }
-  
+
   .dashboard__customer-avatar {
     margin: 0 auto;
   }
-  
+
   .dashboard__customer-meta {
     grid-template-columns: 1fr;
   }
-  
+
   .dashboard__customer-stats {
     grid-template-columns: 1fr 1fr;
   }
@@ -1893,7 +1888,7 @@ html {
   .dashboard__customer-stats {
     grid-template-columns: 1fr;
   }
-  
+
   .dashboard__address-list {
     grid-template-columns: 1fr;
   }
@@ -2180,8 +2175,8 @@ html {
 
 .team-card img {
   width: 100%;
-height: 150px;
-object-fit: cover;
+  height: 150px;
+  object-fit: cover;
   border-radius: 50%;
 }
 .reg_login_btn {
@@ -2193,13 +2188,13 @@ object-fit: cover;
   font-weight: bold;
   border: 2px solid var(--spinner-top-color);
   font-size: 1rem;
-transition:transform 0.3s ease ;
-box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
 }
-.reg_login_btn_link{
-color:  var(--color-primary);
+.reg_login_btn_link {
+  color: var(--color-primary);
 }
-.reg_login_btn:hover{
+.reg_login_btn:hover {
   color: white;
   transform: scale(1.04);
 }
@@ -2276,12 +2271,12 @@ color:  var(--color-primary);
   right: 0;
 }
 /* Registeration */
-.form-container {
+/* .form-container {
   background: linear-gradient(135deg, #f5f5f5, #f9d56e);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   margin:70px auto;
   width: 70%;
-  /* display: flex; */
+  display: flex; 
 
 }
 .form-container h2 {
@@ -2296,7 +2291,6 @@ color:  var(--color-primary);
 
 .container-row label {
   width: 30%;
-  /* font-weight: bold; */
 }
 
 .container-row input {
@@ -2317,12 +2311,7 @@ input[type="date"] {
 form label{
   display: inline-block;
 }
-.login_reg{
-  text-align: center;
-  align-items: center;
-  margin: auto;
-  width: 100%;
-}
+
 .form-container{
     padding: 2rem;
     
@@ -2368,7 +2357,6 @@ form label{
   text-decoration: underline;
 }
 
-/* Login Popup */
 .overlay {
   display: none;
   position: fixed;
@@ -2416,9 +2404,16 @@ form label{
       .form-container button {
         font-size: 0.95rem;
       }
-    }
-
-/* .overlay {
+    } */
+.login_reg{
+  text-align: center;
+  align-items: center;
+  margin: auto;
+  width: 100%;
+  margin-top: 50px;
+  max-width: 700px;
+}
+.overlay {
   display: none;
   position: fixed;
   top: 0;
@@ -2427,81 +2422,83 @@ form label{
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
   z-index: 999;
-} */
+}
 
-    /* .form-container {
-      background: linear-gradient(135deg, #ffffff, #fce38a);
-      padding: 2rem;
-      border-radius: 15px;
-      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
-       
-  
-    }
+.form-container {
+  background: linear-gradient(135deg, #ffffff, #fce38a);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+}
 
-    .form-container h2 {
-      text-align: center;
-      margin-bottom: 20px;
-      color: #333;
-    }
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
 
-    .form-container input[type="text"],
-    .form-container input[type="email"],
-    .form-container input[type="tel"],
-    .form-container input[type="password"],
-    .form-container input[type="date"] {
-      width: 70%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 1rem;
-    }
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="tel"],
+.form-container input[type="password"],
+.form-container input[type="date"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
 
-    .form-container button {
-      width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg, #1f1f1f, var(--color-primary));
-      color: white;
-      font-size: 1rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #1f1f1f, var(--color-primary));
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-    .form-container button:hover {
-      background: linear-gradient(45deg, var(--color-primary-hover), var(--color-primary));
-      text-decoration: underline;
-    }
+.form-container button:hover {
+  background: linear-gradient(
+    45deg,
+    var(--color-primary-hover),
+    var(--color-primary)
+  );
+  text-decoration: underline;
+}
 
-    .login-link {
-      text-align: center;
-      margin-top: 15px;
-    }
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+}
 
-    .login-link a {
-      color: var(--color-primary);
-      text-decoration: underline;
-      cursor: pointer;
-    }
-*/
-    /* Responsive */
-    /*@media (max-width: 480px) {
-      .form-container {
-        padding: 1.5rem;
-      }
+.login-link a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Responsive */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 1.5rem;
+  }
 
-      .form-container h2 {
-        font-size: 1.5rem;
-      }
+  .form-container h2 {
+    font-size: 1.5rem;
+  }
 
-      .form-container input,
-      .form-container button {
-        font-size: 0.95rem;
-      }
-    }
+  .form-container input,
+  .form-container button {
+    font-size: 0.95rem;
+  }
+}
 .popup {
   display: none;
   position: fixed;
@@ -2514,9 +2511,9 @@ form label{
   width: 300px;
   z-index: 1000;
   border-radius: 10px;
-} */
+}
 
-    /* Cart Container */
+/* Cart Container */
 .cart-container {
   max-width: 1200px;
   margin: 2rem auto;
@@ -2798,4 +2795,3 @@ form label{
   background-color: #f8d7da;
   border: 1px solid #f5c6cb;
 }
-
