@@ -4,7 +4,14 @@ import {
   updateCartCounter,
   updateCartItemQuantity,
 } from "./firebaseCart.js";
-import { db, collection, addDoc, deleteDoc, getDocs, updateDoc } from "./firebase-config.js";
+import {
+  db,
+  collection,
+  addDoc,
+  deleteDoc,
+  getDocs,
+  updateDoc,
+} from "./firebase-config.js";
 window.addEventListener("DOMContentLoaded", async () => {
   const cartContainer = document.getElementById("my__products");
   const cartTitle = document.getElementById("cart__title");
@@ -14,8 +21,12 @@ window.addEventListener("DOMContentLoaded", async () => {
   const cartItems = await getCartItems();
   // if the cart is empty
   if (!cartItems || cartItems.length === 0) {
-    cartTitle.textContent = "Your cart is empty";
-    fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
+    if (cartTitle) {
+      cartTitle.textContent = "Your cart is empty";
+    }
+    if (fullProcess) {
+      fullProcess.innerHTML = `<a class="cart__is__empty__btn" href="/customer/home.html">Back to Home</a>`;
+    }
     return;
   }
 
@@ -98,57 +109,62 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   updateOrderTotal();
-});
 
+  const completeBtn = document.querySelector(".complete__process__btn");
+  if (!completeBtn) return;
 
-document.querySelector(".complete__process__btn").addEventListener("click", async () => {
-  const userId = getUserId;
-  const cartItems = await getCartItems();
-  console.log("cartItems", cartItems);
-  if (!cartItems || cartItems.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
+  completeBtn.addEventListener("click", async () => {
+    const userId = getUserId;
+    const cartItems = await getCartItems();
+    console.log("cartItems", cartItems);
+    if (!cartItems || cartItems.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
 
-  const orderTotal = document.getElementById("order-total").textContent;
-  
-  const orderData = {
-    userId: userId,
-    items: cartItems,
-    total: orderTotal,
-    status: "pending",
-    createdAt: new Date().toISOString()
-  };
+    const orderTotal = document.getElementById("order-total").textContent;
 
-  try {
-    // Show loading state
-    document.querySelector(".complete__process__btn").textContent = "Processing...";
-    document.querySelector(".complete__process__btn").disabled = true;
+    const orderData = {
+      userId: userId,
+      items: cartItems,
+      total: orderTotal,
+      status: "pending",
+      createdAt: new Date().toISOString(),
+    };
 
-    // Save order to Firebase
-    await saveOrder(orderData);
-    
-    // Clear the cart
-    await clearCart(userId);
-    
-    // Update UI
-    document.getElementById("my__products").innerHTML = "";
-    document.getElementById("cart__title").textContent = "Order Placed Successfully!";
-    document.getElementById("full__Process").innerHTML = `
+    try {
+      // Show loading state
+      document.querySelector(".complete__process__btn").textContent =
+        "Processing...";
+      document.querySelector(".complete__process__btn").disabled = true;
+
+      // Save order to Firebase
+      await saveOrder(orderData);
+
+      // Clear the cart
+      await clearCart(userId);
+
+      // Update UI
+      document.getElementById("my__products").innerHTML = "";
+      document.getElementById("cart__title").textContent =
+        "Order Placed Successfully!";
+      document.getElementById("full__Process").innerHTML = `
       <div class="order-success">
         <p>Your order is being processed. You can view your order history in your account.</p>
         <a class="cart_isempty_btn" href="/customer/home.html">Back to Home</a>
       </div>
     `;
-    
-    // Update cart counter
-    updateCartCounter();
-  } catch (error) {
-    console.error("Error completing order:", error);
-    alert("There was an error processing your order. Please try again.");
-    document.querySelector(".complete__process__btn").textContent = "Complete Process";
-    document.querySelector(".complete__process__btn").disabled = false;
-  }
+
+      // Update cart counter
+      updateCartCounter();
+    } catch (error) {
+      console.error("Error completing order:", error);
+      alert("There was an error processing your order. Please try again.");
+      document.querySelector(".complete__process__btn").textContent =
+        "Complete Process";
+      document.querySelector(".complete__process__btn").disabled = false;
+    }
+  });
 });
 
 async function saveOrder(orderData) {
@@ -159,12 +175,12 @@ async function saveOrder(orderData) {
 async function clearCart(userId) {
   const cartItemsRef = collection(db, "cart", userId, "items");
   const snapshot = await getDocs(cartItemsRef);
-  
+
   const deletePromises = [];
   snapshot.forEach((doc) => {
     deletePromises.push(deleteDoc(doc.ref));
   });
-  
+
   await Promise.all(deletePromises);
 }
 
