@@ -15,7 +15,7 @@ async function fetchData() {
     document.getElementById("title").value = data.title;
     document.getElementById("category").value = data.category;
     document.getElementById("publisher").value = data.publisher;
-    document.getElementById("price").value = data.price;
+    document.getElementById("price").value = Number(data.price).toFixed(4);
   }
 }
 
