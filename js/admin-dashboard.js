@@ -13,7 +13,7 @@ const arrowIcon = document.getElementById("arrowIcon");
 const mainContent = document.getElementById("mainContent");
 const sectionLinks = document.querySelectorAll(".dashboard__sidebar-link");
 const sections = document.querySelectorAll(".dashboard-section");
-
+const users = JSON.parse(localStorage.getItem("users")) || [];console.log(users);
 // Customer Management Elements
 const customersTable = document.getElementById("customersTable");
 const customerSearch = document.querySelector(".dashboard__filters-search");
@@ -77,7 +77,6 @@ function showSection(section) {
 
 // Load customers from localStorage
 function loadCustomers() {
-  const users = JSON.parse(localStorage.getItem("users")) || [];
   const customers = users.filter((user) => !user.isAdmin);
 
   displayCustomers(customers);
@@ -221,7 +220,6 @@ async function loadOrders() {
 
   const ordersSnapshot = await getDocs(collection(db, "orders"));
   const orders = [];
-  console.log("ordersSnapshot", orders);
   ordersSnapshot.forEach((docSnap) => {
     const data = docSnap.data();
     data.id = docSnap.id;
@@ -239,13 +237,14 @@ async function loadOrders() {
     return;
   }
 
-  orders.forEach((order) => {
+  orders.forEach( ( order ) => {
+    const matchedUser = users.find((user) => user.userId === order.userId);
     const div = document.createElement("div");
     div.className = "cart-item";
     div.innerHTML = `
       <br>
       <div class="order-item-details">
-        <h3>User: ${order.userName} (${order.email})</h3>
+        <h3>User: ${matchedUser?.userName} (${matchedUser?.email})</h3>
         <ul style="margin: 10px 0; padding-left: 20px;">
           ${order.items
             .map(

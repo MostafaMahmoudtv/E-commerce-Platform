@@ -32,8 +32,6 @@ export async function firebaseGetWishlistItems() {
 export async function updateWishlistCounter() {
   const userId = getUserId;
   let counterEl = document.getElementById("wishlist-count");
-  console.log("userId:", userId);
-  console.log("counterEl exists?", !!counterEl);
 
   if (!counterEl) return;
 
@@ -41,7 +39,6 @@ export async function updateWishlistCounter() {
     const ref = collection(db, "wishlist", userId, "items");
     const snapshot = await getDocs(ref);
     let total = snapshot.size;
-    console.log("Wishlist items:", total);
     counterEl.textContent = total;
   } catch (error) {
     console.error("Failed to count wishlist items:", error);
