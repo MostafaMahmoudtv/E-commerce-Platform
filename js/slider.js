@@ -6,7 +6,7 @@ const next = document.querySelector('.next');
 const indicatorsContainer = document.getElementById('indicators');
 
 let current = 0;
-let interval = setInterval(nextSlide, 5000); // auto every 5 seconds
+let interval = setInterval(nextSlide, 2000); // auto every 5 seconds
 
 function showSlide(index) {
   slides.forEach((slide, i) => {
@@ -51,14 +51,14 @@ prev.addEventListener('click', () => {
 
 function resetInterval() {
   clearInterval(interval);
-  interval = setInterval(nextSlide, 3000);
+  interval = setInterval(nextSlide, 2000);
 }
 
 // Pause on hover
 const slider = document.getElementById('slider');
 slider.addEventListener('mouseenter', () => clearInterval(interval));
 slider.addEventListener('mouseleave', () => {
-  interval = setInterval(nextSlide, 3000);
+  interval = setInterval(nextSlide, 2000);
 });
 // adds 
 const sliderTrack = document.querySelector(".slider-track");
