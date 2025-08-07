@@ -987,7 +987,8 @@ html {
   background-color: var(--color-bg);
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
   transition: width var(--transition-speed) ease;
-  position: relative;
+  position: fixed;
+  height: 100vh;
   z-index: 100;
 }
 
@@ -1114,6 +1115,7 @@ html {
   flex: 1;
   padding: 20px;
   background-color: #f5f7fa;
+  margin-left: 300px;
   transition: margin-left var(--transition-speed) ease;
 }
 
@@ -2405,7 +2407,7 @@ form label{
         font-size: 0.95rem;
       }
     } */
-.login_reg{
+.login_reg {
   text-align: center;
   align-items: center;
   margin: auto;
