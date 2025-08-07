@@ -9,7 +9,7 @@ import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "chicken"; // default
+var currentType = "Pizza"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 let storedUser = JSON.parse(localStorage.getItem("currentUser"));
