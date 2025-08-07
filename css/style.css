@@ -2565,7 +2565,7 @@ form label{
 }
 
 /* Cart Grid Layout */
-.cart-grid {
+.order-grid {
   display: grid;
   grid-template-columns: 1fr 350px;
   gap: 2rem;

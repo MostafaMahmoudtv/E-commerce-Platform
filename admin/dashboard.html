@@ -27,7 +27,7 @@
       <nav class="dashboard__sidebar-menu">
         <a href="#" class="dashboard__sidebar-link dashboard__sidebar-link--active" data-section="products">
           <span class="dashboard__sidebar-icon"><i class="fas fa-box-open"></i></span>
-          <span class="dashboard__sidebar-text">Products</span>
+          <span class="dashboard__sidebar-text">Orders</span>
         </a>
         <a href="#" class="dashboard__sidebar-link" data-section="customers">
           <span class="dashboard__sidebar-icon"><i class="fas fa-users"></i></span>
@@ -40,57 +40,22 @@
       <!-- Products Management Section -->
       <section class="dashboard__section dashboard-section" data-section-content="products">
         <div class="dashboard__section-header">
-          <h2 class="dashboard__section-title"><i class="fas fa-box-open"></i> Product Management</h2>
+          <h2 class="dashboard__section-title"><i class="fas fa-box-open"></i> Orders Management</h2>
         </div>
         
         <main class="cart-container">
           <div class="cart-header">
             <h1 class="cart-title">
-              <i class="fas fa-shopping-cart"></i> Mohamed shopping Cart
+              <i class="fas fa-shopping-cart"></i> Orders
             </h1>
-            <a href="/customer/" class="continue-shopping">
-              <i class="fas fa-arrow-left"></i> Continue Shopping
+            <a href="/customer/home.html" class="continue-shopping">
+              <i class="fas fa-arrow-left"></i> Bach to Home
             </a>
           </div>
 
-          <div class="cart-grid">
+          <div class="order-grid">
             <!-- Cart Items Section -->
             <section class="cart-items" id="my__products">
-              <div class="cart-items-header">
-                <h2>Products</h2>
-                <div class="header-details">
-                  <span>Quantity</span>
-                  <span>Price</span>
-                  <span>Total</span>
-                </div>
-              </div>
-              
-              <!-- Empty cart message (shown by default) -->
-              <div class="empty-cart-message">
-                <i class="fas fa-cart-arrow-down"></i>
-                <p>Your cart is empty</p>
-                <a href="/products" class="btn-primary">Start Shopping</a>
-              </div>
-              
-              <!-- Example cart item structure -->
-              <div class="cart-item" style="display: none;">
-                <div class="cart-item-image">
-                  <img src="../images/product-placeholder.jpg" alt="Product name">
-                </div>
-                <div class="cart-item-details">
-                  <h3 class="product-name">Product Name</h3>
-                  <div class="product-actions">
-                    <div class="quantity-selector">
-                      <button class="quantity-btn minus">-</button>
-                      <input type="number" value="1" min="1" class="quantity-input">
-                      <button class="quantity-btn plus">+</button>
-                    </div>
-                    <div class="price">LE 0.00</div>
-                    <div class="total-price">LE 0.00</div>
-                    <button class="remove-item"><i class="fas fa-trash-alt"></i></button>
-                  </div>
-                </div>
-              </div>
             </section>
 
             <!-- Order Summary Section -->
@@ -272,7 +237,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
   <script src="/js/layout.js"></script>
-  <script src="/js/admin-dashboard.js"></script>
+  <script src="/js/admin-dashboard.js" type="module"></script>
   <script src="../js/cart.js" type="module"></script>
 </body>
 </html>
