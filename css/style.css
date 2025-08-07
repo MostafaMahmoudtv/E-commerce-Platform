@@ -988,7 +988,7 @@ html {
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
   transition: width var(--transition-speed) ease;
   position: fixed;
-  height: 100vh;
+  height: 74vh;
   z-index: 100;
 }
 
