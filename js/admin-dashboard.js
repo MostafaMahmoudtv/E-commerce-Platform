@@ -4,68 +4,71 @@ import {
   getDocs,
   updateDoc,
   doc,
-  deleteDoc,
+  getDoc,
 } from "./firebase-config.js";
 // DOM Elements
-const sidebar = document.getElementById('sidebar');
-const sidebarToggle = document.getElementById('sidebarToggle');
-const arrowIcon = document.getElementById('arrowIcon');
-const mainContent = document.getElementById('mainContent');
-const sectionLinks = document.querySelectorAll('.dashboard__sidebar-link');
-const sections = document.querySelectorAll('.dashboard-section');
+const sidebar = document.getElementById("sidebar");
+const sidebarToggle = document.getElementById("sidebarToggle");
+const arrowIcon = document.getElementById("arrowIcon");
+const mainContent = document.getElementById("mainContent");
+const sectionLinks = document.querySelectorAll(".dashboard__sidebar-link");
+const sections = document.querySelectorAll(".dashboard-section");
 
 // Customer Management Elements
-const customersTable = document.getElementById('customersTable');
-const customerSearch = document.querySelector('.dashboard__filters-search');
-const customerStatusFilter = document.getElementById('customerStatusFilter');
-const refreshBtn = document.querySelector('.dashboard__filter-btn');
+const customersTable = document.getElementById("customersTable");
+const customerSearch = document.querySelector(".dashboard__filters-search");
+const customerStatusFilter = document.getElementById("customerStatusFilter");
+const refreshBtn = document.querySelector(".dashboard__filter-btn");
 
 // Initialize the dashboard
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("DOMContentLoaded", function () {
   // Toggle sidebar
-  sidebarToggle.addEventListener('click', toggleSidebar);
+  sidebarToggle.addEventListener("click", toggleSidebar);
 
   // Handle section navigation
-  sectionLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
+  sectionLinks.forEach((link) => {
+    link.addEventListener("click", function (e) {
       e.preventDefault();
-      const section = this.getAttribute('data-section');
+      const section = this.getAttribute("data-section");
       showSection(section);
 
       // Update active link
-      sectionLinks.forEach(l => l.classList.remove('dashboard__sidebar-link--active'));
-      this.classList.add('dashboard__sidebar-link--active');
+      sectionLinks.forEach((l) =>
+        l.classList.remove("dashboard__sidebar-link--active")
+      );
+      this.classList.add("dashboard__sidebar-link--active");
 
       // Load customers when switching to customers section
-      if (section === 'customers') {
+      if (section === "customers") {
         loadCustomers();
       }
     });
   });
 
   // Customer management event listeners
-  if (customerSearch) customerSearch.addEventListener('input', filterCustomers);
-  if (customerStatusFilter) customerStatusFilter.addEventListener('change', filterCustomers);
-  if (refreshBtn) refreshBtn.addEventListener('click', loadCustomers);
+  if (customerSearch) customerSearch.addEventListener("input", filterCustomers);
+  if (customerStatusFilter)
+    customerStatusFilter.addEventListener("change", filterCustomers);
+  if (refreshBtn) refreshBtn.addEventListener("click", loadCustomers);
 
   // Show products section by default
-  showSection('products');
+  showSection("products");
 });
 
 // Toggle sidebar
 function toggleSidebar() {
-  sidebar.classList.toggle('collapsed');
-  arrowIcon.classList.toggle('fa-chevron-left');
-  arrowIcon.classList.toggle('fa-chevron-right');
+  sidebar.classList.toggle("collapsed");
+  arrowIcon.classList.toggle("fa-chevron-left");
+  arrowIcon.classList.toggle("fa-chevron-right");
 }
 
 // Show specific section
 function showSection(section) {
-  sections.forEach(sec => {
-    if (sec.getAttribute('data-section-content') === section) {
-      sec.style.display = 'block';
+  sections.forEach((sec) => {
+    if (sec.getAttribute("data-section-content") === section) {
+      sec.style.display = "block";
     } else {
-      sec.style.display = 'none';
+      sec.style.display = "none";
     }
   });
 }
@@ -74,8 +77,8 @@ function showSection(section) {
 
 // Load customers from localStorage
 function loadCustomers() {
-  const users = JSON.parse(localStorage.getItem('users')) || [];
-  const customers = users.filter(user => !user.isAdmin);
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const customers = users.filter((user) => !user.isAdmin);
 
   displayCustomers(customers);
 }
@@ -84,7 +87,7 @@ function loadCustomers() {
 function displayCustomers(customers) {
   if (!customersTable) return;
 
-  customersTable.innerHTML = '';
+  customersTable.innerHTML = "";
 
   if (customers.length === 0) {
     customersTable.innerHTML = `
@@ -95,8 +98,8 @@ function displayCustomers(customers) {
     return;
   }
 
-  customers.forEach(customer => {
-    const row = document.createElement('tr');
+  customers.forEach((customer) => {
+    const row = document.createElement("tr");
     row.innerHTML = `
       <td>${customer.userName}</td>
       <td>${customer.email}</td>
@@ -122,12 +125,13 @@ function filterCustomers() {
   const searchTerm = customerSearch.value.toLowerCase();
   const statusFilter = customerStatusFilter.value;
 
-  const users = JSON.parse(localStorage.getItem('users')) || [];
-  let filteredCustomers = users.filter(user => !user.isAdmin);
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  let filteredCustomers = users.filter((user) => !user.isAdmin);
 
   // Apply search filter
   if (searchTerm) {
-    filteredCustomers = filteredCustomers.filter(customer => 
+    filteredCustomers = filteredCustomers.filter(
+      (customer) =>
         customer.userName.toLowerCase().includes(searchTerm) ||
         customer.email.toLowerCase().includes(searchTerm) ||
         customer.phoneNumber.includes(searchTerm)
@@ -135,9 +139,9 @@ function filterCustomers() {
   }
 
   // Apply status filter
-  if (statusFilter !== 'all') {
-    filteredCustomers = filteredCustomers.filter(customer => 
-      customer.status === statusFilter
+  if (statusFilter !== "all") {
+    filteredCustomers = filteredCustomers.filter(
+      (customer) => customer.status === statusFilter
     );
   }
 
@@ -146,54 +150,59 @@ function filterCustomers() {
 
 // View customer details
 function viewCustomerDetails(email) {
-  const users = JSON.parse(localStorage.getItem('users')) || [];
-  const customer = users.find(user => user.email === email);
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const customer = users.find((user) => user.email === email);
 
   if (!customer) return;
 
   // Populate modal with customer details
-  document.getElementById('customerName').textContent = customer.userName;
-  document.getElementById('customerEmail').textContent = customer.email;
-  document.getElementById('customerPhone').textContent = customer.phoneNumber;
-  document.getElementById('customerJoinDate').textContent = new Date(customer.registrationDate || Date.now()).toLocaleDateString();
-  document.getElementById('customerStatus').textContent = customer.status || 'active';
+  document.getElementById("customerName").textContent = customer.userName;
+  document.getElementById("customerEmail").textContent = customer.email;
+  document.getElementById("customerPhone").textContent = customer.phoneNumber;
+  document.getElementById("customerJoinDate").textContent = new Date(
+    customer.registrationDate || Date.now()
+  ).toLocaleDateString();
+  document.getElementById("customerStatus").textContent =
+    customer.status || "active";
 
   // Generate avatar based on name
-  const avatarImg = document.getElementById('customerAvatar');
+  const avatarImg = document.getElementById("customerAvatar");
   if (avatarImg) {
-    avatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(customer.userName)}&background=random`;
+    avatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+      customer.userName
+    )}&background=random`;
   }
 
   // Open modal
-  document.getElementById('customerModal').classList.add('active');
+  document.getElementById("customerModal").classList.add("active");
 }
 
 // Delete customer
 function deleteCustomer(email) {
-  if (confirm('Are you sure you want to delete this customer?')) {
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    const updatedUsers = users.filter(user => user.email !== email);
+  if (confirm("Are you sure you want to delete this customer?")) {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const updatedUsers = users.filter((user) => user.email !== email);
 
-    localStorage.setItem('users', JSON.stringify(updatedUsers));
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
     loadCustomers();
-    showToast('Customer deleted successfully!', 'success');
+    showToast("Customer deleted successfully!", "success");
   }
 }
 
 // Close modal
 function closeModal() {
-  document.getElementById('customerModal').classList.remove('active');
+  document.getElementById("customerModal").classList.remove("active");
 }
 
 // Show toast notification
-function showToast(message, type = 'success') {
+function showToast(message, type = "success") {
   Toastify({
     text: message,
     duration: 3000,
     close: true,
     gravity: "top",
     position: "right",
-    backgroundColor: type === 'success' ? "#28a745" : "#dc3545",
+    background: type === "success" ? "#28a745" : "#dc3545",
     stopOnFocus: true,
   }).showToast();
 }
@@ -202,7 +211,6 @@ function showToast(message, type = 'success') {
 window.viewCustomerDetails = viewCustomerDetails;
 window.deleteCustomer = deleteCustomer;
 window.closeModal = closeModal;
-
 
 /**Orders* * */
 // Fetch and display all orders
@@ -214,7 +222,7 @@ async function loadOrders() {
   const ordersSnapshot = await getDocs(collection(db, "orders"));
   const orders = [];
   console.log("ordersSnapshot", orders);
-  ordersSnapshot.forEach(docSnap => {
+  ordersSnapshot.forEach((docSnap) => {
     const data = docSnap.data();
     data.id = docSnap.id;
     orders.push(data);
@@ -231,7 +239,7 @@ async function loadOrders() {
     return;
   }
 
-  orders.forEach(order => {
+  orders.forEach((order) => {
     const div = document.createElement("div");
     div.className = "cart-item";
     div.innerHTML = `
@@ -266,15 +274,52 @@ async function loadOrders() {
 //Approve order
 window.approveOrder = approveOrder;
 window.rejectOrder = rejectOrder;
- async function approveOrder(orderId) {
-  const orderRef = doc(db, "orders", orderId);
-  await updateDoc(orderRef, { status: "approved" });
-  showToast("Order approved!", "success");
-  loadOrders();
+async function approveOrder(orderId) {
+  try {
+    const orderRef = doc( db, "orders", orderId );
+    const orderSnap = await getDoc(orderRef);
+    if (!orderSnap.exists()) {
+      showToast("Order not found!", "error");
+      return;
+    }
+
+    const orderData = orderSnap.data();
+    const items = orderData.items || [];
+    // Loop through items and update product stock
+    for (const item of items) {
+      const productRef = doc(db, "products", item.id);
+      const productSnap = await getDoc(productRef);
+      console.log("productSnap", productSnap);
+
+      if (!productSnap.exists()) {
+        showToast(`Product not found: ${item.title}`, "error");
+        continue;
+      }
+
+      const productData = productSnap.data();
+      const currentStock = productData.stock || 0;
+      const newStock = currentStock - item.quantity;
+      console.log("productData", productData);
+      if (newStock < 0) {
+        showToast(`Not enough stock for ${productData.title}`, "error");
+        continue;
+      }
+
+      await updateDoc(productRef, { stock: newStock });
+    }
+
+    // update order status
+    await updateDoc(orderRef, { status: "approved" });
+    showToast("Order approved and stock updated!", "success");
+    loadOrders();
+  } catch (error) {
+    console.error("Error approving order:", error);
+    showToast("An error occurred while approving the order", "error");
+  }
 }
 
 //Reject order
- async function rejectOrder(orderId) {
+async function rejectOrder(orderId) {
   const orderRef = doc(db, "orders", orderId);
   await updateDoc(orderRef, { status: "rejected" });
   showToast("Order rejected!", "error");
