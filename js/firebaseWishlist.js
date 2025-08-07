@@ -8,28 +8,29 @@ import {
   collection,
 } from "./firebase-config.js";
 
-const getUserId = () => localStorage.getItem("uid") || "guest"; // TODO: replace with real auth if needed
+const currentUser = JSON.parse(localStorage.getItem("currentUser") || "guest");
+const getUserId = currentUser.userId;
 
 export async function firebaseAddToWishlist(product) {
-  const userId = getUserId();
+  const userId = getUserId;
   const productRef = doc(db, "wishlist", userId, "items", product.id);
   await setDoc(productRef, product);
 }
 
 export async function firebaseRemoveFromWishlist(productId) {
-  const userId = getUserId();
+  const userId = getUserId;
   const productRef = doc(db, "wishlist", userId, "items", productId);
   await deleteDoc(productRef);
 }
 
 export async function firebaseGetWishlistItems() {
-  const userId = getUserId();
+  const userId = getUserId;
   const snapshot = await getDocs(collection(db, "wishlist", userId, "items"));
   return snapshot.docs.map((doc) => doc.data());
 }
 
 export async function updateWishlistCounter() {
-  const userId = getUserId();
+  const userId = getUserId;
   let counterEl = document.getElementById("wishlist-count");
   console.log("userId:", userId);
   console.log("counterEl exists?", !!counterEl);
@@ -49,7 +50,7 @@ export async function updateWishlistCounter() {
 }
 
 export async function firebaseIsInWishlist(productId) {
-  const userId = getUserId();
+  const userId = getUserId;
   const productRef = doc(db, "wishlist", userId, "items", productId);
   const snapshot = await getDoc(productRef);
   return snapshot.exists();

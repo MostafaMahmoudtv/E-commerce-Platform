@@ -30,23 +30,31 @@ import {
 //   appId: "1:776409788872:web:4999febeeac8c8d57d10fd",
 //   measurementId: "G-QN3H8XXNDZ",
 // };
+// const firebaseConfig = {
+//   apiKey: "AIzaSyAJeHcaawXAhHRdDp03yTyLJ1kuJsYaxSY",
+//   authDomain: "iti-ecommerce-e5e1f.firebaseapp.com",
+//   projectId: "iti-ecommerce-e5e1f",
+//   storageBucket: "iti-ecommerce-e5e1f.firebasestorage.app",
+//   messagingSenderId: "795677307558",
+//   appId: "1:795677307558:web:55062d3c7343ac8e0afa67",
+//   measurementId: "G-N32WD3CQBG",
+// };
 const firebaseConfig = {
-  apiKey: "AIzaSyAJeHcaawXAhHRdDp03yTyLJ1kuJsYaxSY",
-  authDomain: "iti-ecommerce-e5e1f.firebaseapp.com",
-  projectId: "iti-ecommerce-e5e1f",
-  storageBucket: "iti-ecommerce-e5e1f.firebasestorage.app",
-  messagingSenderId: "795677307558",
-  appId: "1:795677307558:web:55062d3c7343ac8e0afa67",
-  measurementId: "G-N32WD3CQBG",
+  apiKey: "AIzaSyDOnAceKChPkzk6CxHRQgOItlwlyYir170",
+  authDomain: "iti-ecommerce-c70e1.firebaseapp.com",
+  projectId: "iti-ecommerce-c70e1",
+  storageBucket: "iti-ecommerce-c70e1.firebasestorage.app",
+  messagingSenderId: "376169647541",
+  appId: "1:376169647541:web:2dd075d0d247165cbf9dfc",
+  measurementId: "G-NCQYZ9Y8Q1",
 };
-
 var app = initializeApp(firebaseConfig);
 var db = getFirestore(app);
 // Categories to fetch
 var categories = ["pizza", "pasta", "salad", "beef", "chicken", "dessert"];
 
 // Loop over categories
-function saveAllCategories(category) {
+function saveAllCategories() {
   for (var i = 0; i < categories.length; i++) {
     fetchAndSaveCategory(categories[i]);
   }

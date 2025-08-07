@@ -4,7 +4,7 @@ import {
   updateCartCounter,
   updateCartItemQuantity,
 } from "./firebaseCart.js";
-
+import { db, collection, addDoc, deleteDoc, getDocs, updateDoc } from "./firebase-config.js";
 window.addEventListener("DOMContentLoaded", async () => {
   const cartContainer = document.getElementById("my__products");
   const cartTitle = document.getElementById("cart__title");
@@ -32,6 +32,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       <img src="${product.image_url}" alt="product image" />
       <div class="product__name">${product.title}</div>
       <div class="price">Unit Price: ${basePrice} LE</div>
+      <div class="stock">Available Meals: ${product.stock}</div>
       <div class="total">Total: <span class="total-price">${(
         basePrice * quantity
       ).toFixed(2)}</span> LE</div>
@@ -99,12 +100,11 @@ window.addEventListener("DOMContentLoaded", async () => {
   updateOrderTotal();
 });
 
-// Add this to cart.js (at the end of the file, before the last closing brace)
 
-document.querySelector(".complete_process_btn").addEventListener("click", async () => {
-  const userId = getUserId();
+document.querySelector(".complete__process__btn").addEventListener("click", async () => {
+  const userId = getUserId;
   const cartItems = await getCartItems();
-  
+  console.log("cartItems", cartItems);
   if (!cartItems || cartItems.length === 0) {
     alert("Your cart is empty!");
     return;
@@ -122,8 +122,8 @@ document.querySelector(".complete_process_btn").addEventListener("click", async 
 
   try {
     // Show loading state
-    document.querySelector(".complete_process_btn").textContent = "Processing...";
-    document.querySelector(".complete_process_btn").disabled = true;
+    document.querySelector(".complete__process__btn").textContent = "Processing...";
+    document.querySelector(".complete__process__btn").disabled = true;
 
     // Save order to Firebase
     await saveOrder(orderData);
@@ -146,8 +146,8 @@ document.querySelector(".complete_process_btn").addEventListener("click", async 
   } catch (error) {
     console.error("Error completing order:", error);
     alert("There was an error processing your order. Please try again.");
-    document.querySelector(".complete_process_btn").textContent = "Complete Process";
-    document.querySelector(".complete_process_btn").disabled = false;
+    document.querySelector(".complete__process__btn").textContent = "Complete Process";
+    document.querySelector(".complete__process__btn").disabled = false;
   }
 });
 
@@ -168,4 +168,5 @@ async function clearCart(userId) {
   await Promise.all(deletePromises);
 }
 
-const getUserId = () => localStorage.getItem("uid") || "guest";
+const currentUser = JSON.parse(localStorage.getItem("currentUser") || "guest");
+const getUserId = currentUser?.userId;

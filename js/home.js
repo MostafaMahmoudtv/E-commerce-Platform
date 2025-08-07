@@ -9,7 +9,7 @@ import { addToCart, updateCartCounter } from "./firebaseCart.js";
 
 // Globals
 var currentPage = 1;
-var currentType = "beef"; // default
+var currentType = "chicken"; // default
 var recipesPerPage = 8;
 var allRecipes = [];
 let storedUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -23,7 +23,7 @@ var categoryFilters = document.getElementById( "categoryFilters" );
 
 
 // Supported Categories
-var categories = ["Beef", "Dessert", "Pizza", "Pasta", "Salad", "Chicken"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", 
+var categories = ["Chicken","Dessert"];//"Pizza","Pasta", "Salad", "Beef", "Chicken", "Dessert"
 
 // Render category filters dynamically
 async function renderCategoryFilters() {
@@ -111,9 +111,9 @@ function displayPage(page) {
     stopSpinner();
 
     if (isAdmin) {
-      bindAdminActions(); //recipe.id
+      bindAdminActions();
     }else {
-      bindAddToCart();//recipe.id
+      bindAddToCart();
     }
 
     var totalPages = Math.ceil(allRecipes.length / recipesPerPage);
@@ -180,6 +180,7 @@ function bindAddToCart() {
         name: this.getAttribute("data-name"),
         price: parseFloat(this.getAttribute("data-price")),
         image: this.getAttribute("data-image"),
+        stock: this.getAttribute("data-stock"),
       };
 
       await addToCart(product);
