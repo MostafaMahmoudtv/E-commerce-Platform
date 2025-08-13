@@ -10,16 +10,6 @@ const teamMembers = [
     role: "Frontend Developer",
     img: "../assets/profile.jpg",
   },
-  {
-    name: "Mohamed Tawhid",
-    role: "Teaching Assistant",
-    img: "../assets/Tawhid.jpg",
-  },
-  {
-    name: "sherok Mohamed",
-    role: "UI/UX Designer",
-    img: "../assets/Sherok.jpg",
-  },
 ];
 
 // Render Team Members

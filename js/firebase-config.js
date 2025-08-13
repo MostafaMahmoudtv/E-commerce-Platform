@@ -11,34 +11,16 @@ import {
   setDoc,
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-// Firebase config
-// var firebaseConfig = {
-//   apiKey: "AIzaSyBya5BOpLeSwQl5fMxpyxkf_j-5avxYY6U",
-//   authDomain: "iti-ecommerceapp.firebaseapp.com",
-//   projectId: "iti-ecommerceapp",
-//   storageBucket: "iti-ecommerceapp.firebasestorage.app",
-//   messagingSenderId: "216043827911",
-//   appId: "1:216043827911:web:205694d94ce4fa651984e2",
-//   measurementId: "G-61GLJXD5YC",
-// };
 // const firebaseConfig = {
-//   apiKey: "AIzaSyB3DRh_34mRaJMqzsTT6rKOUCfwYr5Vajk",
-//   authDomain: "iti-ecommerceapp-31b65.firebaseapp.com",
-//   projectId: "iti-ecommerceapp-31b65",
-//   storageBucket: "iti-ecommerceapp-31b65.firebasestorage.app",
-//   messagingSenderId: "776409788872",
-//   appId: "1:776409788872:web:4999febeeac8c8d57d10fd",
-//   measurementId: "G-QN3H8XXNDZ",
+//   apiKey: "AIzaSyCGZgt5763lGkKHNZmRcNNYTeeVgExWbLM",
+//   authDomain: "e-commerce-5d352.firebaseapp.com",
+//   projectId: "e-commerce-5d352",
+//   storageBucket: "e-commerce-5d352.firebasestorage.app",
+//   messagingSenderId: "608731347229",
+//   appId: "1:608731347229:web:f6c7d8998ac666292449f4",
+//   measurementId: "G-ZK5JPC3KF0"
 // };
-// const firebaseConfig = {
-//   apiKey: "AIzaSyAJeHcaawXAhHRdDp03yTyLJ1kuJsYaxSY",
-//   authDomain: "iti-ecommerce-e5e1f.firebaseapp.com",
-//   projectId: "iti-ecommerce-e5e1f",
-//   storageBucket: "iti-ecommerce-e5e1f.firebasestorage.app",
-//   messagingSenderId: "795677307558",
-//   appId: "1:795677307558:web:55062d3c7343ac8e0afa67",
-//   measurementId: "G-N32WD3CQBG",
-// };
+
 const firebaseConfig = {
   apiKey: "AIzaSyDOnAceKChPkzk6CxHRQgOItlwlyYir170",
   authDomain: "iti-ecommerce-c70e1.firebaseapp.com",
